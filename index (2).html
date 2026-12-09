@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&display=swap">
+<title>Sostituzioni docenti</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#eef2f9;--card:#fff;--ink:#14213d;--mute:#61719a;--line:#e0e7f3;--brand:#2563eb;--b1:#1e3a8a;--b2:#3b82f6;--ok:#047857;--okbg:#d1fae5;--warn:#92400e;--warnbg:#fef3c7;--bad:#be123c;--badbg:#ffe4e6;--hit:#fde047;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1120;--card:#152038;--ink:#e6ecfb;--mute:#93a3cc;--line:#25324f;--brand:#60a5fa;--b1:#172554;--b2:#1d4ed8;--ok:#6ee7b7;--okbg:#06382b;--warn:#fcd34d;--warnbg:#3a2a07;--bad:#fda4af;--badbg:#401022;--hit:#a16207}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1120;--card:#152038;--ink:#e6ecfb;--mute:#93a3cc;--line:#25324f;--brand:#60a5fa;--b1:#172554;--b2:#1d4ed8;--ok:#6ee7b7;--okbg:#06382b;--warn:#fcd34d;--warnbg:#3a2a07;--bad:#fda4af;--badbg:#401022;--hit:#a16207}
+:root:root:root{color-scheme:light;--bg:#eef2f9;--card:#fff;--ink:#14213d;--mute:#61719a;--line:#e0e7f3;--brand:#2563eb;--b1:#1e3a8a;--b2:#3b82f6;--ok:#047857;--okbg:#d1fae5;--warn:#92400e;--warnbg:#fef3c7;--bad:#be123c;--badbg:#ffe4e6;--hit:#fde047}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+header{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;padding:26px 18px 70px}
+.wrap{max-width:1000px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.school{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+h1{margin:4px 0 0;font-size:1.7rem;letter-spacing:-.02em}
+.live{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:99px;font-size:.8rem;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:p 2s infinite}
+.dot.off{background:#fbbf24;animation:none}
+@keyframes p{70%{box-shadow:0 0 0 8px transparent}0%{box-shadow:0 0 0 0 #4ade80}}
+main{max-width:1000px;margin:-48px auto 40px;padding:0 14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 32px rgba(20,40,100,.09);margin-bottom:16px}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.d{font-size:1.2rem;font-weight:800;text-transform:capitalize;text-align:center;flex:1;min-width:150px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:11px;font-weight:600}
+button:hover{border-color:var(--brand)}
+button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+button.x{color:var(--bad);padding:6px 10px}
+header button{background:rgba(255,255,255,.18);border-color:transparent;color:#fff}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+input:focus{outline:2px solid var(--brand)}
+.search{margin-top:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:680px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle}
+th:last-child,td:last-child{border-right:0}tr:last-child td{border-bottom:0}
+thead th{background:var(--b1);color:#fff;font-size:.85rem;position:sticky;top:0}
+td.c,th.c{position:sticky;left:0;background:var(--card);font-weight:800;text-align:left;padding-left:12px;min-width:84px;z-index:1;white-space:nowrap}
+thead th.c{background:var(--b1);z-index:2}
+td{min-width:92px;height:54px}
+.chip{display:inline-block;padding:6px 9px;border-radius:10px;font-size:.84rem;font-weight:700;line-height:1.2}
+.sub{background:#0284c7;color:#fff}.note{background:#bbf7d0;color:#14532d}.todo{background:var(--badbg);color:var(--bad)}
+.dim{opacity:.25}.chip.hit{background:#dc2626!important;color:#fff!important;outline:3px solid #fca5a5;outline-offset:1px}
+h3{margin:0 0 10px;font-size:1rem}
+.abs{display:flex;flex-wrap:wrap;gap:8px}
+.ab{background:var(--badbg);color:var(--bad);padding:7px 12px;border-radius:99px;font-weight:700;font-size:.88rem}
+.ab.on{background:#dc2626;color:#fff}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}.empty big{display:block;font-size:2.6rem}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.8rem;color:var(--mute);align-items:center}
+.row2{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+td input{padding:7px 6px;text-align:center;font-size:.85rem;min-width:84px}
+label{font-size:.76rem;font-weight:700;color:var(--mute);display:block;margin-bottom:4px}
+.msg{padding:30px;text-align:center;color:var(--mute)}
+.upbtn{display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;border:2px dashed var(--brand);background:rgba(37,99,235,.06);border-radius:14px;padding:12px 14px;transition:background .15s}
+.upbtn:hover{background:rgba(37,99,235,.15)}
+td input{min-width:132px;padding:10px 6px;font-size:.98rem}
+.lg{max-width:420px;margin:30px auto;text-align:center;padding:28px 24px}
+.lg .ic{font-size:2.6rem;line-height:1}
+.lg h3{font-size:1.35rem;margin:8px 0 6px}
+.lg input{margin-top:10px;text-align:left}
+.lg button.pri{width:100%;margin-top:14px;padding:12px}
+.lgerr{color:var(--bad);font-weight:700;min-height:22px;margin-top:10px;font-size:.9rem}
+.upbtn b{background:var(--brand);color:#fff;padding:9px 18px;border-radius:10px;font-size:.95rem;box-shadow:0 3px 10px rgba(37,99,235,.35)}
+.upbtn small{color:var(--mute);font-weight:700;font-size:.8rem}
+details summary{cursor:pointer;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+textarea,td input{font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-size:1rem;font-weight:500;line-height:1.7;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%}
+@media(max-width:600px){.g2{grid-template-columns:1fr}h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="top"><div><div class="school"><a href="https://www.iisscmcarafa.edu.it/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Istituto di Istruzione Secondaria Superiore (I.I.S.S.) “C.M. Carafa” di Mazzarino e Riesi</a></div><h1>Sostituzioni docenti</h1></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="live"><i class="dot off" id="dot"></i><span id="lt">Connessione…</span></span><button id="mode" hidden></button></div></div></div></header>
+<main id="app"><div class="panel msg">Caricamento…</div></main>
+<datalist id="dl-d"></datalist><datalist id="dl-c"></datalist>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc as fdoc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={
+  apiKey: "AIzaSyCQ7-HfBB8Htg1bjSI7EL4eDjwVEHtZBRA",
+  authDomain: "sostituzioni-docenti-a7958.firebaseapp.com",
+  projectId: "sostituzioni-docenti-a7958",
+  storageBucket: "sostituzioni-docenti-a7958.firebasestorage.app",
+  messagingSenderId: "804468021591",
+  appId: "1:804468021591:web:d2aeae682b428a12830612"
+};
+const fbApp=initializeApp(firebaseConfig);
+const auth=getAuth(fbApp);
+const fdb=getFirestore(fbApp);
+(function(){
+"use strict";
+var S={date:iso(new Date()),celle:{},righe:[],assenti:[],classi:[],docenti:[],canEdit:false,admin:false,q:"",db:null,unsub:null,queue:Promise.resolve()};
+var app=document.getElementById("app");
+function iso(d){var m=d.getMonth()+1,g=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(g<10?"0":"")+g}
+function shift(n){var d=new Date(S.date+"T12:00:00");d.setDate(d.getDate()+n);S.date=iso(d);sub()}
+function nice(s){return new Date(s+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function h(tag,a,kids){var e=document.createElement(tag);for(var k in (a||{})){var v=a[k];if(k==="text")e.textContent=v;else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v)}(kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e}
+function status(ok,t){document.getElementById("dot").className="dot"+(ok?"":" off");document.getElementById("lt").textContent=t}
+function save(fn){S.queue=S.queue.then(fn).catch(function(){alert("Salvataggio non riuscito. Riprova.")})}
+function writeDay(){var d={celle:Object.assign({},S.celle),righe:S.righe.slice(),assenti:S.assenti.slice()};save(function(){return S.db.doc("giorni/"+S.date).set(d)})}
+function writeCfg(){var d={classi:S.classi,docenti:S.docenti};save(function(){return S.db.doc("config/anagrafica").set(d)})}
+function sub(){
+  if(S.unsub)S.unsub();
+  S.celle={};S.righe=[];S.assenti=[];render(true);
+  var t=setTimeout(function(){status(false,"Dati non raggiungibili")},10000);
+  S.unsub=S.db.doc("giorni/"+S.date).onSnapshot(function(s){
+    clearTimeout(t);if(!s.fromCache)status(true,"In diretta");
+    var d=s.exists?s.data():{};S.celle=Object.assign({},d.celle||{});S.righe=(d.righe||[]).slice();S.assenti=(d.assenti||[]).slice();render(false);
+  },function(){clearTimeout(t);status(false,"Errore di connessione")});
+}
+function dateBar(){
+  return h("div",{class:"datebar"},[h("button",{text:"‹",onclick:function(){shift(-1)}}),h("div",{class:"d",text:nice(S.date)}),
+    h("button",{text:"Oggi",onclick:function(){S.date=iso(new Date());sub()}}),h("button",{text:"›",onclick:function(){shift(1)}})]);
+}
+function kind(v){var t=v.trim().toLowerCase();if(/^(esce|entra)/.test(t))return"note";if(/^x/.test(t))return"todo";return"sub"}
+function label(v){return /^x$/i.test(v.trim())?"Da coprire":v}
+function match(v){var q=S.q.trim().toLowerCase();return q&&v.toLowerCase().indexOf(q)>-1}
+function publicView(){
+  app.textContent="";
+  app.appendChild(h("div",{class:"panel"},[dateBar(),h("input",{class:"search",type:"search",placeholder:"Cerca il tuo nome o la tua classe…",value:S.q,oninput:function(e){S.q=e.target.value;draw()}})]));
+  app.appendChild(h("div",{id:"out"}));draw();
+}
+function draw(){
+  var out=document.getElementById("out");if(!out)return;out.textContent="";
+  if(!S.righe.length&&!S.assenti.length){out.appendChild(h("div",{class:"panel empty"},[h("big",{text:"✅"}),"Nessuna sostituzione pubblicata per questo giorno"]));return}
+  var q=S.q.trim().toLowerCase();
+  var tb=h("tbody");
+  S.righe.forEach(function(r){
+    var hit=q&&r.toLowerCase().indexOf(q)>-1;
+    var tr=h("tr",{},[h("td",{class:"c",text:r})]);
+    for(var o=1;o<=7;o++){var v=S.celle[r+"|"+o]||"",td=h("td");
+      if(v){var c=h("span",{class:"chip "+kind(v),text:label(v)});if(match(v)||hit)c.className+=" hit";else if(q)c.className+=" dim";td.appendChild(c)}
+      tr.appendChild(td)}
+    tb.appendChild(tr)});
+  var hr=h("tr",{},[h("th",{class:"c",text:"Classe"})]);for(var i=1;i<=7;i++)hr.appendChild(h("th",{text:i+"ª"}));
+  out.appendChild(h("div",{class:"panel"},[h("h3",{text:"Sostituzioni"}),h("div",{class:"tw"},[h("table",{},[h("thead",{},[hr]),tb])]),
+    h("div",{class:"legend"},[h("span",{class:"chip sub",text:"Sostituto"}),h("span",{class:"chip note",text:"Entrata/uscita"}),h("span",{class:"chip todo",text:"Da coprire"})])]));
+  var ab=h("div",{class:"abs"});
+  S.assenti.forEach(function(a){ab.appendChild(h("span",{class:"ab"+(match(a)?" on":""),text:a}))});
+  if(!S.assenti.length)ab.appendChild(h("span",{text:"Nessuno",style:"color:var(--mute)"}));
+  out.appendChild(h("div",{class:"panel"},[h("h3",{text:"Docenti assenti ("+S.assenti.length+")"}),ab]));
+}
+function adminView(){
+  app.textContent="";
+  app.appendChild(h("div",{class:"panel",style:"font-size:.92rem;line-height:1.8"},[h("button",{style:"float:right",text:"Esci",onclick:function(){signOut(auth);S.admin=false;location.hash="";render(true)}}),h("b",{text:"Come si usa"}),h("br"),"① Compila gli elenchi di docenti e classi (una volta sola)",h("br"),"② Scegli il giorno e aggiungi le classi",h("br"),"③ Scrivi nelle celle e aggiungi i docenti assenti",h("br"),h("span",{style:"color:var(--mute)",text:"I docenti vedono ogni modifica subito."})]));
+  app.appendChild(h("div",{class:"panel"},[dateBar(),h("div",{style:"margin-top:12px"},[h("label",{text:"Vai a una data"}),h("input",{type:"date",value:S.date,onchange:function(e){if(e.target.value){S.date=e.target.value;sub()}}})])]));
+  // classi del giorno
+  var ci=h("input",{list:"dl-c",placeholder:"Aggiungi classe (es. 4A sia)"});
+  function addC(){var v=ci.value.trim();if(v&&S.righe.indexOf(v)<0){S.righe.push(v);writeDay();render(true)}}
+  ci.addEventListener("keydown",function(e){if(e.key==="Enter")addC()});
+  var hr=h("tr",{},[h("th",{class:"c",text:"Classe"})]);for(var i=1;i<=7;i++)hr.appendChild(h("th",{text:i+"ª"}));hr.appendChild(h("th"));
+  var tb=h("tbody");
+  S.righe.forEach(function(r,ri){
+    var tr=h("tr",{},[h("td",{class:"c"},[h("input",{value:r,title:"Modifica il nome della classe",style:"font-weight:800;text-align:left;min-width:90px",onchange:function(e){var n=e.target.value.trim();if(!n||n===r||S.righe.indexOf(n)>-1){e.target.value=r;return}for(var k=1;k<=7;k++){var a=r+"|"+k,b=n+"|"+k;if(S.celle[a]!=null){S.celle[b]=S.celle[a];delete S.celle[a]}}S.righe[ri]=n;writeDay();render(true)}})])]);
+    for(var o=1;o<=7;o++)(function(o){
+      tr.appendChild(h("td",{},[h("input",{list:"dl-d",value:S.celle[r+"|"+o]||"",placeholder:"—",onchange:function(e){var v=e.target.value.trim(),k=r+"|"+o;if(v)S.celle[k]=v;else delete S.celle[k];writeDay()}})]))})(o);
+    tr.appendChild(h("td",{},[h("button",{class:"x",text:"✕",title:"Rimuovi classe",onclick:function(){S.righe.splice(ri,1);for(var o=1;o<=7;o++)delete S.celle[r+"|"+o];writeDay();render(true)}})]));
+    tb.appendChild(tr)});
+  app.appendChild(h("div",{class:"panel"},[h("h3",{text:"Sostituzioni del giorno"}),h("div",{class:"row2"},[ci,h("button",{class:"pri",text:"+ Classe",onclick:addC})]),
+    S.righe.length?h("div",{class:"tw"},[h("table",{},[h("thead",{},[hr]),tb])]):h("div",{class:"empty",text:"Aggiungi le classi interessate, poi scrivi nelle celle il sostituto, “Esce ore 12,20”, “Entra ore 8,50” oppure “x”."}),
+    h("div",{class:"legend",style:"display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.85rem"},[h("span",{},[h("span",{class:"chip sub",text:"Rossi"})," sostituto"]),h("span",{},[h("span",{class:"chip note",text:"Esce ore 12,20"})," o ",h("span",{class:"chip note",text:"Entra ore 8,50"})]),h("span",{},[h("span",{class:"chip todo",text:"x"})," da coprire"]),h("span",{text:"Cella vuota = nessuna variazione. Si salva da sola."})])]));
+  // assenti
+  var ai=h("input",{list:"dl-d",placeholder:"Docente assente (es. Rossi M. oppure Rossi M. 4,5)"});
+  function addA(){var v=ai.value.trim();if(v){S.assenti.push(v);writeDay();render(true)}}
+  ai.addEventListener("keydown",function(e){if(e.key==="Enter")addA()});
+  var ab=h("div",{class:"abs"});
+  S.assenti.forEach(function(a,i){ab.appendChild(h("span",{class:"ab"},[a+" ",h("button",{class:"x",text:"✕",title:"Togli questo docente",style:"padding:2px 9px;margin-left:6px;border:0;background:rgba(190,18,60,.15);border-radius:99px;font-size:1rem;line-height:1.3;font-weight:800",onclick:function(){S.assenti.splice(i,1);writeDay();render(true)}})]))});
+  app.appendChild(h("div",{class:"panel"},[h("h3",{text:"Docenti assenti ("+S.assenti.length+")"}),h("div",{class:"row2"},[ai,h("button",{class:"pri",text:"+ Aggiungi",onclick:addA})]),ab]));
+  var msgEl=h("div",{class:"legend",style:"font-weight:700;display:block"});
+  var CD="https://cdnjs.cloudflare.com/ajax/libs/";
+  function loadJs(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.onload=res;s.onerror=function(){rej(new Error("load"))};document.head.appendChild(s)})}
+  async function fileLines(f){
+    var n=f.name.toLowerCase(),out=[];
+    if(/\.(xlsx|xls|csv)$/.test(n)){await loadJs(CD+"xlsx/0.18.5/xlsx.full.min.js");var wb=XLSX.read(await f.arrayBuffer(),{type:"array"});wb.SheetNames.forEach(function(s){XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,defval:""}).forEach(function(r){r.forEach(function(c){out.push(String(c))})})})}
+    else if(/\.docx$/.test(n)){await loadJs(CD+"mammoth/1.6.0/mammoth.browser.min.js");var m=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});out=m.value.split(/\r?\n|\t/)}
+    else if(/\.pdf$/.test(n)){await loadJs(CD+"pdf.js/2.16.105/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc=CD+"pdf.js/2.16.105/pdf.worker.min.js";var pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;for(var p=1;p<=pdf.numPages;p++){var tcn=await (await pdf.getPage(p)).getTextContent(),rows={};tcn.items.forEach(function(it){var y=Math.round(it.transform[5]);(rows[y]=rows[y]||[]).push(it)});Object.keys(rows).sort(function(a,b){return b-a}).forEach(function(y){out.push(rows[y].sort(function(a,b){return a.transform[4]-b.transform[4]}).map(function(i){return i.str}).join(" "))})}}
+    else out=(await f.text()).split(/\r?\n/);
+    var seen={};return out.map(function(x){return x.replace(/\s+/g," ").trim()}).filter(function(x){if(!x||x.length>60||seen[x]||/^(elenco\s+)?(docenti|docente|classi|classe|nome|cognome|nominativo)$/i.test(x))return false;seen[x]=1;return true});
+  }
+  function up(ta,key){return h("div",{style:"margin-top:8px"},[h("label",{class:"upbtn"},[h("b",{text:"⬆ Carica da file"}),h("small",{text:"Excel · Word · PDF · CSV"}),h("input",{type:"file",style:"display:none",accept:".xlsx,.xls,.csv,.docx,.pdf,.txt",onchange:async function(e){var f=e.target.files[0];if(!f)return;msgEl.textContent="Lettura di "+f.name+"…";try{var nl=await fileLines(f);var cur=ta.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);var all=cur.concat(nl.filter(function(x){return cur.indexOf(x)<0}));ta.value=all.join("\n");S[key]=all;writeCfg();fillDl();msgEl.textContent="Caricati "+(all.length-cur.length)+" nuovi nomi da "+f.name+". Controlla l’elenco e correggi se serve (poi premi “Salva elenchi”)."}catch(err){msgEl.textContent="Non riesco a leggere questo file. Prova con un altro formato o incolla i nomi a mano."}e.target.value=""}})])])}
+  // anagrafica
+  var td=h("textarea",{rows:12,text:S.docenti.join("\n")}),tc=h("textarea",{rows:12,text:S.classi.join("\n")});
+  function L(t){return t.value.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+  app.appendChild(h("div",{class:"panel"},[h("details",{open:""},[h("summary",{text:"1) Elenchi: scrivi o incolla TUTTI i docenti e TUTTE le classi (una volta sola)"}),
+    h("div",{class:"g2"},[h("div",{},[h("label",{text:"Docenti, uno per riga (es. Puglisi S.)"}),td,up(td,"docenti")]),h("div",{},[h("label",{text:"Classi, una per riga (es. 4A sia)"}),tc,up(tc,"classi")])]),
+    h("button",{class:"pri",style:"margin-top:10px",text:"Salva elenchi",onclick:function(){S.docenti=L(td);S.classi=L(tc);writeCfg();fillDl()}}),msgEl])]));
+  app.insertBefore(app.lastChild,app.children[1]);
+}
+function fillDl(){[["dl-d",S.docenti],["dl-c",S.classi]].forEach(function(p){var d=document.getElementById(p[0]);d.textContent="";p[1].forEach(function(v){d.appendChild(h("option",{value:v}))})})}
+function loginView(){
+  app.textContent="";
+  var box=h("div",{class:"panel lg",id:"lg"});
+  function back(){return h("button",{style:"margin-top:14px",text:"← Torna alle sostituzioni",onclick:function(){S.admin=false;location.hash="";render(true)}})}
+  var u=h("input",{type:"email",autocomplete:"username",placeholder:"Email"}),p=h("input",{type:"password",autocomplete:"current-password",placeholder:"Password"});
+  var err=h("div",{class:"lgerr"});
+  async function go(){
+    err.textContent="";err.style.color="";var em=u.value.trim(),pw=p.value;
+    if(!em||!pw){err.textContent="Inserisci email e password.";return}
+    try{await signInWithEmailAndPassword(auth,em,pw)}catch(e){err.textContent=e.code==="auth/too-many-requests"?"Troppi tentativi. Riprova tra qualche minuto.":"Email o password non corretti."}
+  }
+  async function forgot(){
+    var em=u.value.trim();if(!em){err.style.color="";err.textContent="Scrivi prima la tua email, poi premi “Password dimenticata”.";return}
+    try{await sendPasswordResetEmail(auth,em);err.style.color="var(--ok)";err.textContent="Ti ho inviato un’email per reimpostare la password."}catch(e){err.style.color="";err.textContent="Non riesco a inviare l’email. Controlla l’indirizzo."}
+  }
+  [u,p].forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
+  box.appendChild(h("div",{class:"ic",text:"🔒"}));box.appendChild(h("h3",{text:"Area riservata"}));
+  box.appendChild(h("p",{style:"color:var(--mute);margin:0 0 6px",text:"Inserisci le tue credenziali per gestire le sostituzioni."}));
+  box.appendChild(u);box.appendChild(p);box.appendChild(err);
+  box.appendChild(h("button",{class:"pri",text:"Accedi",onclick:go}));
+  box.appendChild(h("button",{style:"margin-top:10px;border:0;background:none;color:var(--brand)",text:"Password dimenticata?",onclick:forgot}));
+  box.appendChild(h("div",{},[back()]));
+  app.appendChild(box);
+}
+function render(force){
+  if(S.admin&&S.auth){var a=document.activeElement;if(!force&&a&&app.contains(a)&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))return;adminView()}
+  else if(S.admin){if(force||!document.getElementById("lg"))loginView()}
+  else{var a2=document.activeElement;if(!force&&a2&&a2.type==="search"&&app.contains(a2))draw();else publicView()}
+  app.style.maxWidth=(S.admin&&S.auth)?"1300px":"";var b=document.getElementById("mode");b.hidden=false;b.textContent=S.admin?"Vista pubblica":"🔒 Area riservata";
+}
+document.getElementById("mode").addEventListener("click",function(){S.admin=!S.admin;location.hash=S.admin?"riservata":"";render(true)});
+window.addEventListener("hashchange",function(){S.admin=/^#(riservata|admin)$/.test(location.hash);render(true)});
+async function init(){
+  S.db={doc:function(path){var r=fdoc(fdb,path);return{
+    set:function(d){return setDoc(r,d)},
+    onSnapshot:function(cb,eb){return onSnapshot(r,function(s){cb({exists:s.exists(),data:function(){return s.data()},fromCache:s.metadata.fromCache})},eb)}}}};
+  S.admin=/^#(riservata|admin)$/.test(location.hash);
+  onAuthStateChanged(auth,function(u){S.auth=!!u;S.canEdit=!!u;render(true)});
+  S.db.doc("config/anagrafica").onSnapshot(function(s){var d=s.exists?s.data():{};S.docenti=(d.docenti||[]).slice();S.classi=(d.classi||[]).slice();fillDl();render(false)});
+  sub();
+}
+init();
+})();
+</script>
+</body>
+</html>
