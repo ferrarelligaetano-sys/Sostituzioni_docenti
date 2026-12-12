@@ -6,7 +6,6 @@
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&display=swap">
 <title>Sostituzioni docenti</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#eef2f9;--card:#fff;--ink:#14213d;--mute:#61719a;--line:#e0e7f3;--brand:#2563eb;--b1:#1e3a8a;--b2:#3b82f6;--ok:#047857;--okbg:#d1fae5;--warn:#92400e;--warnbg:#fef3c7;--bad:#be123c;--badbg:#ffe4e6;--hit:#fde047;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1120;--card:#152038;--ink:#e6ecfb;--mute:#93a3cc;--line:#25324f;--brand:#60a5fa;--b1:#172554;--b2:#1d4ed8;--ok:#6ee7b7;--okbg:#06382b;--warn:#fcd34d;--warnbg:#3a2a07;--bad:#fda4af;--badbg:#401022;--hit:#a16207}}
@@ -60,6 +59,14 @@ label{font-size:.76rem;font-weight:700;color:var(--mute);display:block;margin-bo
 .upbtn{display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;border:2px dashed var(--brand);background:rgba(37,99,235,.06);border-radius:14px;padding:12px 14px;transition:background .15s}
 .upbtn:hover{background:rgba(37,99,235,.15)}
 td input{min-width:132px;padding:10px 6px;font-size:.98rem}
+.wag{display:grid;grid-template-columns:minmax(0,1fr) 190px 40px 40px;gap:8px;align-items:center}
+a.wa,button.ib{width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:11px;text-decoration:none}
+a.wa{background:#25d366;border:1px solid #25d366}
+button.ib{color:var(--ink)}
+@media(max-width:600px){.wag{grid-template-columns:minmax(0,1fr) 40px 40px}.wag .inf{grid-column:1/-1}}
+select.cs{width:100%;font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+option.dis{background:#bbf7d0;color:#14532d;font-weight:700}
+optgroup{font-weight:800}
 .lg{max-width:420px;margin:30px auto;text-align:center;padding:28px 24px}
 .lg .ic{font-size:2.6rem;line-height:1}
 .lg h3{font-size:1.35rem;margin:8px 0 6px}
@@ -78,21 +85,7 @@ textarea,td input{font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-size:1
 <header><div class="wrap"><div class="top"><div><div class="school"><a href="https://www.iisscmcarafa.edu.it/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Istituto di Istruzione Secondaria Superiore (I.I.S.S.) “C.M. Carafa” di Mazzarino e Riesi</a></div><h1>Sostituzioni docenti</h1></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="live"><i class="dot off" id="dot"></i><span id="lt">Connessione…</span></span><button id="mode" hidden></button></div></div></div></header>
 <main id="app"><div class="panel msg">Caricamento…</div></main>
 <datalist id="dl-d"></datalist><datalist id="dl-c"></datalist>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc as fdoc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig={
-  apiKey: "AIzaSyCQ7-HfBB8Htg1bjSI7EL4eDjwVEHtZBRA",
-  authDomain: "sostituzioni-docenti-a7958.firebaseapp.com",
-  projectId: "sostituzioni-docenti-a7958",
-  storageBucket: "sostituzioni-docenti-a7958.firebasestorage.app",
-  messagingSenderId: "804468021591",
-  appId: "1:804468021591:web:d2aeae682b428a12830612"
-};
-const fbApp=initializeApp(firebaseConfig);
-const auth=getAuth(fbApp);
-const fdb=getFirestore(fbApp);
+<script>
 (function(){
 "use strict";
 var S={date:iso(new Date()),celle:{},righe:[],assenti:[],classi:[],docenti:[],canEdit:false,admin:false,q:"",db:null,unsub:null,queue:Promise.resolve()};
@@ -103,15 +96,15 @@ function nice(s){return new Date(s+"T12:00:00").toLocaleDateString("it-IT",{week
 function h(tag,a,kids){var e=document.createElement(tag);for(var k in (a||{})){var v=a[k];if(k==="text")e.textContent=v;else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v)}(kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e}
 function status(ok,t){document.getElementById("dot").className="dot"+(ok?"":" off");document.getElementById("lt").textContent=t}
 function save(fn){S.queue=S.queue.then(fn).catch(function(){alert("Salvataggio non riuscito. Riprova.")})}
-function writeDay(){var d={celle:Object.assign({},S.celle),righe:S.righe.slice(),assenti:S.assenti.slice()};save(function(){return S.db.doc("giorni/"+S.date).set(d)})}
+function writeDay(){var d={celle:Object.assign({},S.celle),righe:S.righe.slice(),assenti:S.assenti.slice(),abs:(S.abs||[]).map(function(x){return{n:x.n,o:x.o}})};save(function(){return S.db.doc("giorni/"+S.date).set(d)})}
 function writeCfg(){var d={classi:S.classi,docenti:S.docenti};save(function(){return S.db.doc("config/anagrafica").set(d)})}
 function sub(){
   if(S.unsub)S.unsub();
-  S.celle={};S.righe=[];S.assenti=[];render(true);
+  S.celle={};S.righe=[];S.assenti=[];S.abs=[];render(true);
   var t=setTimeout(function(){status(false,"Dati non raggiungibili")},10000);
   S.unsub=S.db.doc("giorni/"+S.date).onSnapshot(function(s){
     clearTimeout(t);if(!s.fromCache)status(true,"In diretta");
-    var d=s.exists?s.data():{};S.celle=Object.assign({},d.celle||{});S.righe=(d.righe||[]).slice();S.assenti=(d.assenti||[]).slice();render(false);
+    var d=s.exists?s.data():{};S.celle=Object.assign({},d.celle||{});S.righe=(d.righe||[]).slice();S.assenti=(d.assenti||[]).slice();S.abs=(d.abs||S.assenti.map(function(n){return{n:n,o:""}})).map(function(x){return{n:x.n,o:x.o||""}});render(false);
   },function(){clearTimeout(t);status(false,"Errore di connessione")});
 }
 function dateBar(){
@@ -130,6 +123,9 @@ function draw(){
   var out=document.getElementById("out");if(!out)return;out.textContent="";
   if(!S.righe.length&&!S.assenti.length){out.appendChild(h("div",{class:"panel empty"},[h("big",{text:"✅"}),"Nessuna sostituzione pubblicata per questo giorno"]));return}
   var q=S.q.trim().toLowerCase();
+  var mine={};if(q){Object.keys(S.celle).forEach(function(k){var v=S.celle[k];if(kind(v)!=="sub"||!match(v))return;var p=k.split("|");(mine[v]=mine[v]||[]).push({cl:p[0],ora:+p[1]})})}
+  var names=Object.keys(mine).sort();
+  if(names.length){var mt=h("tbody");names.forEach(function(n){mine[n].sort(function(a,b){return a.ora-b.ora});mt.appendChild(h("tr",{},[h("td",{class:"c",text:n,style:"vertical-align:top;padding-top:16px"}),h("td",{style:"text-align:left;padding:10px"},mine[n].map(function(x){return h("span",{class:"chip sub",style:"margin:3px 6px 3px 0;font-size:.95rem",text:x.cl+" · "+x.ora+"ª ora"})}))]))});out.appendChild(h("div",{class:"panel"},[h("h3",{text:"Classi da coprire"}),h("div",{class:"tw"},[h("table",{style:"min-width:0"},[h("thead",{},[h("tr",{},[h("th",{class:"c",text:"Docente"}),h("th",{text:"Classi e ora da coprire",style:"text-align:left;padding-left:10px"})])]),mt])])]))}
   var tb=h("tbody");
   S.righe.forEach(function(r){
     var hit=q&&r.toLowerCase().indexOf(q)>-1;
@@ -146,12 +142,148 @@ function draw(){
   if(!S.assenti.length)ab.appendChild(h("span",{text:"Nessuno",style:"color:var(--mute)"}));
   out.appendChild(h("div",{class:"panel"},[h("h3",{text:"Docenti assenti ("+S.assenti.length+")"}),ab]));
 }
+var ORARIO_BASE={"upd":"definitivo dal 30 novembre 2026","d":{"A041-Agr-Cona":{"mar":{"3":"D","4":"D","6":"1AG","7":"2AG"},"gio":{"2":"2AG","3":"Da","4":"Da","5":"1AG"}},"A050-Agr.Alessi":{"lun":{"1":"1AG","2":"2AG"},"mar":{"4":"2AG","5":"1AG"}},"Alfieri":{"lun":{"1":"3BU","2":"2AU","3":"1AU","4":"3AU"},"mar":{"1":"5AU","2":"4AU","3":"3BU"},"mer":{"1":"3AU","2":"1AU","4":"5AU","5":"2AU"},"gio":{"1":"4AU","2":"3BU","3":"1AU"},"ven":{"1":"3AU","2":"5AU","4":"2AU","5":"4AU"}},"Atturio":{"mar":{"1":"1AL","2":"2AU","3":"2AU"},"gio":{"5":"2AU","6":"1AL"}},"Avarello E.":{"lun":{"1":"5BG","2":"5BG","3":"1AG"},"mar":{"1":"4AG","2":"5AG","3":"3AG"},"mer":{"1":"1AG","4":"5BG","5":"5AG","6":"5BG"},"gio":{"4":"4AG","5":"5BG","6":"3AG","7":"5AG"},"ven":{"3":"1AG","4":"5BG","5":"4AG","6":"3AG"}},"Avarello Z.":{"mar":{"3":"3AL","4":"5AL","5":"1AL","6":"2AL"},"mer":{"2":"5AL","3":"5AL","4":"1AL","5":"2AL","6":"3AL"},"ven":{"2":"2AL","3":"3AL","4":"3AL","5":"1AL","6":"5AL"}},"B003-Carmina":{"lun":{"2":"1AT","3":"2AT"}},"B011-Angarella":{"mar":{"1":"2AG","2":"2AG","3":"3AG"},"gio":{"3":"2AG","4":"2AG","6":"3AG"}},"B017-Fiorino":{"gio":{"1":"1AT","2":"2AT"}},"Bavetta":{"lun":{"3":"3AT","4":"5AT","5":"3AT","6":"3AT"},"mar":{"3":"5AT","5":"4AT","6":"4AT","7":"5AT"},"mer":{"1":"4AT","2":"4AT","3":"5AT","4":"3AT"}},"Bb02 C.Ing-Loporto":{"lun":{"1":"1AL","2":"2AL","3":"3AL","4":"5AL"}},"Bellia":{"lun":{"2":"3AL","3":"2AL","4":"1AL","5":"2AL"},"mar":{"2":"1AL","3":"2AL","4":"2AL","6":"3AL"},"mer":{"2":"1AL","3":"1AL"},"gio":{"3":"2AL","4":"2AL","5":"3AL","6":"2AL"},"ven":{"2":"1AL","3":"1AL","4":"1AL","5":"3AL"}},"Bertolino":{"lun":{"4":"5AU","5":"4AC","6":"5AL"},"mar":{"4":"3BU","5":"5AC","6":"4AU","7":"3AC"},"mer":{"1":"3AL","2":"3AU","3":"5AU"},"gio":{"2":"5AC","4":"4AU","6":"3BU","7":"4AC"},"ven":{"2":"3AL","3":"5AL","4":"3AC","5":"3AU"}},"Bevilacqua A.":{"lun":{"4":"1AM","5":"5AC","6":"5AM"},"mar":{"1":"4AM","3":"2AC","5":"3AC","6":"4AC"},"mer":{"3":"1AM","4":"5AC","5":"1AC","6":"3BM"},"gio":{"5":"3AC","6":"2AC","7":"4AM"},"ven":{"2":"1AC","3":"4AC","5":"3BM","6":"5AM"}},"Bevilacqua F.":{"ven":{"5":"1AT","6":"2AT"}},"Bognanni":{"lun":{"1":"2AU","2":"3BU","3":"D"},"mar":{"1":"4AU","2":"1AU","3":"3AU","4":"2AU"},"mer":{"1":"D","2":"D","4":"D","5":"5AU","6":"3BU"},"gio":{"5":"3AU","6":"4AU","7":"D"},"ven":{"1":"5AU","2":"1AU","3":"D"}},"Bonta'":{"lun":{"1":"3AG","2":"4AG","3":"2AG","4":"2AG"},"mar":{"1":"3AG","2":"3AG","3":"4AG"},"mer":{"1":"4AG","2":"2AG","3":"4AG"},"gio":{"4":"Da","5":"3AG","6":"2AG","7":"3AG"},"ven":{"1":"4AG","2":"4AG","3":"3AG","4":"2AG"}},"Buccheri":{"mar":{"1":"1AT","2":"1AT","3":"2AT"},"gio":{"1":"1AT","2":"2AT","3":"1AT","4":"2AT"}},"Cacioppo":{"lun":{"1":"D","2":"D","4":"D","5":"2AT","6":"1AM"},"mar":{"2":"1AG","4":"1AC","5":"D","6":"1AM","7":"2AT"},"mer":{"2":"1AG","3":"2AG","5":"2AT","6":"1AM"},"gio":{"1":"2AG","2":"Da","3":"2AG","5":"1AC","6":"1AM"},"ven":{"1":"D","3":"D","4":"1AM","5":"2AT","6":"2AT"}},"Cantello":{"lun":{"4":"1AG","5":"2AG","6":"5BG"},"mar":{"4":"Da","5":"3AG","6":"4AG","7":"5AG"},"mer":{"1":"2AG","2":"5BG","3":"1AG"},"gio":{"4":"3AG","5":"4AG","6":"Da"},"ven":{"1":"5AG","2":"Da","3":"Da","5":"1AG","6":"2AG"}},"Capizzi":{"lun":{"1":"1AC","3":"2AC","4":"2AC","5":"1AC"},"mar":{"1":"2AC","2":"2AC","3":"1AC"},"mer":{"1":"2AC","2":"1AC","4":"1AC","5":"2AC"},"gio":{"1":"1AC","2":"2AC","3":"1AC"},"ven":{"1":"2AC","2":"2AC","3":"1AC","4":"1AC"}},"Capraro":{"lun":{"1":"4AU","2":"4AU","3":"3BU"},"mar":{"1":"3BU","2":"3BU","4":"4AU","5":"4AU"},"mer":{"1":"3BU","3":"4AC","4":"2AL","5":"4AU"},"gio":{"1":"3BU","2":"4AC","3":"4AC"},"ven":{"3":"3BU","4":"2AL","5":"4AC","6":"4AU"}},"Cavaleri":{"lun":{"1":"4AG","2":"5AG","3":"4AG","4":"3AG"},"mar":{"4":"5AG","5":"4AG","6":"5BG","7":"3AG"},"mer":{"3":"5BG","4":"4AG","5":"4AG","6":"4AG"},"gio":{"1":"5AG","2":"5AG"},"ven":{"1":"3AG","2":"5BG","3":"5BG","4":"4AG"}},"Chiolo":{"lun":{"1":"3AC","2":"2AC","4":"D","5":"D","6":"D"},"mar":{"5":"D","6":"5AC","7":"2BM"},"mer":{"1":"4AC","2":"D"},"gio":{"1":"2AC","2":"2BM","3":"D","5":"2AM","6":"3AC"},"ven":{"1":"4AC","2":"2AM","3":"D","4":"5AC","5":"D"}},"Cinardo":{"lun":{"1":"5BG","2":"2AG","3":"5AG","4":"3AG"},"mar":{"2":"5AG","3":"5BG","4":"2AG"},"mer":{"3":"3AG","4":"4AG","5":"5AG"},"gio":{"1":"5BG","2":"5BG","3":"3AG","4":"4AG"},"ven":{"2":"5AG","3":"5AG","4":"5BG","5":"4AG"}},"Cirignotta":{"mer":{"1":"5BG","2":"5AG","4":"4AT"},"gio":{"1":"3AG","2":"1AG","3":"4AG","5":"2AT","6":"5AL"},"ven":{"1":"3AT","2":"5AT","3":"1AT","5":"2AG"}},"Corsino (La Rosa)":{"mar":{"1":"5BG","2":"4AG","3":"1AG","4":"3AG"},"gio":{"4":"5AG","5":"2AG","6":"5BG","7":"4AG"},"ven":{"3":"2AG","4":"5AG","5":"3AG","6":"1AG"}},"Cosentino":{"mar":{"4":"5AT","5":"5AT","6":"5AT","7":"3AT"},"mer":{"4":"5AT","5":"3AT","6":"4AT"},"gio":{"1":"4AT","2":"5AT","3":"5AT","4":"5AT"}},"Cremone":{"lun":{"4":"2AL","5":"1AL","6":"3AL"}},"Cumia":{"lun":{"1":"3AU","2":"5AC","3":"5AC","4":"1AU"},"mar":{"1":"3AU","2":"3AU","4":"5AC"},"mer":{"3":"1AU","4":"1AU","5":"5AC","6":"5AC"},"gio":{"3":"3AU","4":"3AU","5":"5AC","6":"5AU"},"ven":{"1":"5AC","2":"5AC","3":"B","5":"5AU","6":"3AU"}},"De Maria":{"lun":{"1":"4AC","2":"4AC"},"mar":{"4":"2AC","5":"1AC","6":"1AC","7":"2AM"},"mer":{"3":"2BM","4":"3AC","5":"3AC","6":"4AC"},"gio":{"1":"2AM","2":"2AM","3":"2AC","4":"2AC"},"ven":{"3":"2BM","4":"2BM","5":"1AC","6":"3AC"}},"Drogo":{"lun":{"1":"3AT","2":"D","3":"1AT","5":"5AT","6":"2AT"},"mar":{"5":"D","6":"1AT","7":"4AT"},"mer":{"1":"2AT","2":"3AT"},"gio":{"1":"5AT","2":"1AT","3":"4AT"},"ven":{"1":"2AT","2":"4AT","4":"D","5":"3AT","6":"5AT"}},"Fama'":{"lun":{"1":"2AL","2":"1AL","5":"3AL","6":"4AU"},"mar":{"1":"1AC","2":"1AC","3":"4AC"},"mer":{"1":"2AL","2":"2AL","3":"2AC","4":"2AC"},"gio":{"1":"3AL","2":"1AL","3":"1AL","4":"1AC","5":"4AU"},"ven":{"5":"2AC","6":"4AC"}},"Farchica":{"lun":{"3":"1AL","4":"3AL","5":"5AL","6":"4AT"},"mar":{"5":"2AL","6":"2AT","7":"1AT"},"mer":{"1":"1AL","3":"3AT","5":"3AL","6":"5AT"},"gio":{"1":"2AT","2":"4AT","3":"5AL"},"ven":{"3":"5AT","4":"1AT","5":"2AL","6":"3AT"}},"Farruggia":{"lun":{"1":"5AC","2":"5AL","3":"4AC","6":"3AC"},"mar":{"1":"5AC","2":"3AL","3":"3AC"},"mer":{"4":"5AL","5":"4AC","6":"3AC"},"gio":{"2":"4AU","3":"3AC","4":"5AC","5":"5AL"},"ven":{"3":"5AC","4":"4AU","5":"5AL","6":"3AL"}},"Ferrarelli":{"lun":{"3":"3AM","4":"3BM","5":"4AM","6":"4AM"},"mar":{"2":"3BM","3":"3AM","4":"5AM","5":"5AM"},"mer":{"2":"3AM","3":"3BM","5":"5AM","6":"4AM"}},"Ficarra":{"lun":{"1":"1AL","2":"2AL","3":"3AL","4":"5AL"},"mar":{"1":"2AL","2":"5AC","3":"1AL","4":"D","6":"D"},"mer":{"4":"3AL","5":"1AL","6":"5AL"},"gio":{"5":"2AL","6":"3AL","7":"5AC"},"ven":{"1":"1AL","2":"5AL","3":"2AL","5":"5AC"}},"Galatioto":{"lun":{"3":"D","4":"2AT","5":"1AT","6":"3BM"},"mar":{"4":"2BM","5":"1AM","6":"2AM","7":"3BM"},"mer":{"2":"2AM","3":"D","4":"3BM","5":"3BM","6":"1AT"},"gio":{"1":"2BM","2":"3BM","3":"2AT","4":"D","5":"3BM"},"ven":{"1":"1AM","2":"D"}},"Gattuso":{"mar":{"3":"5AT","5":"4AT","6":"4AT","7":"5AT"},"mer":{"1":"4AT","2":"4AT","3":"5AT"}},"Giammorcaro":{"mar":{"1":"3AL","2":"2AL","3":"5AL","4":"1AL"}},"Giannone":{"lun":{"5":"3AT","6":"3AT"}},"Giarratana F.":{"lun":{"2":"5BG"},"mar":{"2":"1AG","3":"5AG","4":"5BG","5":"5AG"},"gio":{"2":"4AG","3":"5AG","5":"5BG","6":"4AG"}},"Giarratana L.":{"mar":{"1":"3AM","2":"5AL","3":"5AL"},"gio":{"2":"5AL","4":"5AL","5":"3AM","6":"3AM"}},"Giarratana V.":{"lun":{"1":"5AG","2":"Da","3":"5BG","4":"5BG","6":"1AG"},"mar":{"1":"5AG","2":"5BG","3":"Da"},"mer":{"3":"Da","4":"1AG","5":"5BG","6":"1AG"},"gio":{"5":"5AG","6":"5AG","7":"1AG"},"ven":{"4":"1AG","5":"5BG","6":"5BG"}},"Ginevra":{"lun":{"1":"4AM","3":"5AM","4":"5AM","5":"3AM"},"mar":{"1":"5AM","2":"3AM","3":"4AM"},"mer":{"1":"4AM","2":"5AM","3":"3AM","4":"D"},"gio":{"1":"4AM","2":"4AM","3":"3AM","4":"D"},"ven":{"3":"5AM","5":"3AM","6":"3AM"}},"Girgenti":{"lun":{"5":"4AM","6":"4AM"},"mar":{"1":"2AM","3":"2BM","4":"5AM","5":"5AM","6":"D"},"mer":{"5":"5AM","6":"4AM"},"gio":{"1":"5AM","2":"D","3":"4AM","4":"2AM","5":"5AM"},"ven":{"1":"2BM","2":"4AM","3":"D","4":"D"}},"Giuliana G.":{"lun":{"1":"5AM","2":"5AM","3":"4AM","4":"D"},"mar":{"4":"4AM","5":"D","6":"5AM"},"mer":{"1":"5AM","2":"4AM"},"gio":{"4":"4AM","5":"4AM","6":"5AM","7":"1AM"},"ven":{"2":"1AM","3":"4AM","4":"5AM","5":"5AM","6":"4AM"}},"Giuliana Mt":{"lun":{"3":"4AT","4":"4AT"},"mar":{"3":"4AT","4":"4AT"},"mer":{"3":"D"},"gio":{"3":"3AL","4":"3AL"},"ven":{"3":"4AT","4":"4AT"}},"Gueli":{"lun":{"1":"2AM","2":"2BM"},"ven":{"5":"2AM","6":"2BM"}},"Guglielmino":{"mar":{"1":"3AT","2":"3AT","3":"D","4":"D"},"gio":{"1":"3AT","2":"3AT","3":"D","4":"D"}},"Ianni’":{"lun":{"1":"2BM","2":"2AM","3":"1AM","5":"1AM"},"mar":{"1":"1AM","2":"2BM","3":"2AM","4":"2AM"},"mer":{"1":"2BM","2":"2BM","3":"2AM","4":"2AM"},"gio":{"1":"1AM","2":"1AM","3":"2BM","4":"1AM"},"ven":{"1":"2AM","2":"2BM"}},"Insulla":{"lun":{"2":"3AT","4":"3AT","5":"4AT","6":"5AT"},"mar":{"2":"4AT","4":"2AT","5":"2AT","6":"3AT"},"mer":{"5":"4AT","6":"3AT"},"gio":{"4":"4AT","5":"3AT","6":"2AT","7":"5AT"},"ven":{"3":"3AT","4":"3AT","5":"4AT","6":"4AT"}},"Jemenez":{"mar":{"3":"3AL","4":"5AL","5":"1AL","6":"2AL"}},"La Bella":{"lun":{"1":"1AG","3":"1AG","5":"1AG","6":"2AG"},"mar":{"4":"4AG","5":"1AG","6":"3AG","7":"1AG"},"mer":{"1":"1AG","5":"2AG","6":"2AG"},"gio":{"1":"4AG","2":"3AG","3":"1AG","4":"1AG"},"ven":{"1":"1AG","2":"2AG","3":"1AG"}},"La Licata-La Paglia":{"lun":{"1":"5AU","2":"4AM","3":"D"},"mar":{"4":"5AU","5":"5AL","6":"5AL","7":"4AM"},"mer":{"2":"D","4":"4AM","5":"4AM","6":"5AU"},"gio":{"1":"5AL","2":"D"},"ven":{"1":"4AM","2":"D","4":"5AL","5":"4AM","6":"5AU"}},"La Valle":{"lun":{"2":"5AG","3":"4AG","4":"4AG","5":"3AG","6":"3AG"},"mar":{"4":"5AG","5":"4AG","6":"5BG","7":"4AG"},"mer":{"2":"3AG","3":"5BG","4":"3AG"}},"Li Destri G.":{"lun":{"2":"3AC","3":"3AC","4":"4AC","6":"5AC"},"mar":{"1":"4AC","2":"4AC","3":"5AC","4":"3AC"},"mer":{"1":"5AC","2":"5AC","3":"3AC"},"gio":{"3":"5AC","4":"3AC","5":"4AC","6":"4AC"},"ven":{"4":"4AC","5":"3AC","6":"5AC"}},"Li Destri R.":{"lun":{"3":"3BM","5":"5AM","6":"3AM"},"mar":{"5":"3BM","6":"3BM","7":"5AM"},"mer":{"3":"5AM","4":"5AM","5":"3AM","6":"3AM"},"gio":{"1":"3AM","2":"5AM","3":"3BM","4":"3BM"},"ven":{"1":"3BM","2":"5AM","3":"3AM","4":"3AM"}},"Li Veli":{"lun":{"3":"5AG","4":"4AG","5":"5BG","6":"3AG"},"mar":{"3":"5BG","5":"5BG","6":"5AG","7":"4AG"},"mer":{"1":"5AG","2":"3AG","3":"5AG"},"gio":{"1":"5BG","2":"5BG"},"ven":{"1":"5BG","2":"5AG","3":"5AG","4":"3AG","6":"4AG"}},"Liardo":{"lun":{"1":"3BM","2":"D","3":"D"},"mar":{"1":"D","2":"D","3":"D","5":"3AM","6":"3AM"},"mer":{"1":"3BM","2":"D","3":"D","4":"D","5":"D"},"gio":{"5":"D","6":"3BM","7":"3AM"},"ven":{"1":"3AM","2":"3BM","4":"D","5":"D"}},"Lo Vetro":{"lun":{"4":"5AC","5":"3AC","6":"4AC"},"mar":{"1":"3AC","2":"3AC","4":"4AC","5":"4AC"},"mer":{"1":"3AC","2":"3AC","3":"5AC","4":"4AC"},"gio":{"1":"4AC","2":"3AC","4":"4AC","6":"5AC"},"ven":{"1":"3AC","2":"4AC","3":"3AC"}},"Lunardo":{"lun":{"2":"3AM","3":"2AM","5":"3BM","6":"2BM"},"mar":{"2":"1AM","3":"1AM","5":"2BM","6":"4AM","7":"3AM"},"mer":{"2":"3BM","3":"4AM","4":"1AM","5":"2AM","6":"2AM"},"gio":{"3":"1AM","4":"3AM","5":"2BM","6":"2BM"},"ven":{"3":"2AM","4":"4AM","6":"3BM"}},"Maddalena":{"ven":{"1":"1AT","2":"1AT"}},"Manganaro G.":{"lun":{"1":"1AU","2":"5AU","3":"5AU","5":"2AU"},"mar":{"1":"1AU","2":"5AU","3":"5AU"},"mer":{"1":"5AU","2":"3BU","3":"2AU","4":"2AU"},"gio":{"1":"1AU","2":"1AU","3":"3BU","4":"3BU"},"ven":{"1":"3BU","2":"3BU","3":"2AU"}},"Mangiavillano C.":{"lun":{"1":"3AL","2":"3AU","3":"4AU","5":"4AU"},"mar":{"3":"4AU","4":"3AL","5":"3AU","6":"3AU"},"mer":{"1":"4AU","2":"4AU","3":"3AU"},"gio":{"1":"5AU","2":"3AU","3":"4AU"},"ven":{"1":"4AU","2":"4AU","3":"5AU","4":"5AU"}},"Mangiavillano Ma":{"lun":{"1":"1AT","2":"5AT","3":"5AT","5":"1AU"},"mar":{"4":"3AT","5":"1AT","6":"1AU"},"mer":{"1":"5AT","2":"1AT","3":"1AT","5":"5AT"},"gio":{"4":"1AT","5":"1AU","6":"1AU","7":"3AT"},"ven":{"4":"5AT","5":"5AT","6":"1AT"}},"Margiotta":{"lun":{"1":"5AL","2":"1AT","3":"2AT","4":"1AT"},"mar":{"4":"D","5":"3AL","6":"1AL","7":"D"},"mer":{"3":"2AL","4":"1AT","5":"5AL","6":"2AT"},"gio":{"1":"1AL","2":"3AL","4":"D","5":"1AT"},"ven":{"1":"2AL","2":"2AT","4":"D","5":"1AT"}},"Marino":{"lun":{"1":"2AC","2":"1AC","3":"1AC","4":"3AC"},"mar":{"5":"2AC","6":"2AC"},"mer":{"1":"1AC","2":"2AC","3":"1AC"},"gio":{"1":"3AC","2":"1AC","3":"D","5":"2AC","6":"1AC"},"ven":{"1":"1AC","2":"3AC","3":"2AC","4":"2AC"}},"Merulla":{"lun":{"2":"3AG","3":"3AG","5":"4AG","6":"4AG"},"mar":{"4":"1AG","5":"2AG","6":"2AG","7":"5BG"},"mer":{"4":"2AG","5":"1AG","6":"3AG"},"gio":{"1":"1AG","3":"5BG","4":"5BG","6":"4AT"},"ven":{"1":"2AG","2":"1AG","3":"4AG"}},"Morselli":{"lun":{"1":"2AG","2":"1AG","4":"2AM","5":"2BM","6":"1AT"},"mer":{"1":"2AM","2":"1AM","5":"1AT","6":"2BM"},"ven":{"3":"1AM","4":"2AM","5":"2BM","6":"1AM"}},"Neri R.":{"lun":{"1":"4AT","2":"2AT","5":"5AG","6":"5AG"},"mar":{"1":"2AT","3":"1AT","4":"1AT","5":"3AT"},"mer":{"3":"4AT","4":"2AT","6":"5AG"},"gio":{"3":"3AT","4":"3AT","6":"1AT","7":"1AT"},"ven":{"1":"4AT","2":"3AT","3":"2AT"}},"Nicolosi":{"mar":{"1":"2AG","2":"2AG","3":"5AG","4":"5BG"},"mer":{"1":"3AG","2":"4AG","3":"3AG","4":"5AG"},"gio":{"2":"4AG","3":"3AG","4":"2AG","6":"4AG","7":"5BG"}},"Paci":{"lun":{"1":"2AT","2":"1AU","3":"2AU","4":"2AU"},"mar":{"1":"2AU","2":"2AT"},"mer":{"1":"2AU","2":"2AT","3":"2AT","5":"1AU","6":"D"},"gio":{"5":"D","6":"2AU","7":"2AT"},"ven":{"1":"2AU","3":"1AU","4":"2AT","5":"2AU"}},"Palmeri":{"ven":{"5":"5AG","6":"5AG"}},"Panevino":{"lun":{"2":"3AT","4":"3AT","5":"4AT"},"mar":{"2":"4AT","4":"5AT","5":"5AT","6":"5AT"},"mer":{"4":"5AT","5":"4AT","6":"3AT"},"gio":{"2":"5AT","3":"5AT","4":"5AT","5":"3AT"},"ven":{"3":"3AT","4":"3AT","5":"4AT","6":"4AT"}},"Paterna S.":{"mar":{"5":"2AM","6":"2BM"},"gio":{"6":"2AM","7":"2BM"}},"Pistone":{"lun":{"1":"3AM","2":"3BM","4":"4AM","5":"D"},"mar":{"1":"3BM","2":"4AM","3":"D","4":"1AM"},"mer":{"3":"D","4":"3AM","5":"1AM","6":"5AM"},"gio":{"4":"5AM","5":"1AM","6":"4AM","7":"3BM"},"ven":{"1":"5AM","2":"3AM"}},"Puleri":{"lun":{"1":"5AT","2":"4AT","4":"5AG","5":"3AG"},"mar":{"1":"4AT","2":"5AT","3":"3AT","5":"5AG"},"mer":{"1":"3AT","2":"5AT","4":"3AG","5":"3AG"},"gio":{"3":"5AG","5":"4AT","6":"3AT","7":"4AT"},"ven":{"1":"5AT","2":"3AG"}},"Rigano":{"lun":{"3":"5AL","4":"4AU","5":"5AU","6":"3BU"},"mar":{"1":"5AL","4":"3AU","5":"3BU","6":"3BU"},"mer":{"1":"5AL","2":"5AU","3":"4AU","4":"3AU"},"gio":{"5":"3BU","6":"3AU"},"ven":{"1":"5AL","2":"3AU","3":"3AU","4":"3BU"}},"Russo":{"lun":{"1":"1AM","2":"1AM"}},"Sanfilippo":{"mar":{"1":"1AG","3":"2AG","5":"1AU","6":"2AU"},"gio":{"3":"2AU","4":"1AU","6":"1AG","7":"2AG"}},"Sardella":{"mar":{"2":"D","3":"D"}},"Sortino":{"mar":{"1":"5AT","2":"5AM","3":"5AM"},"gio":{"5":"5AT","6":"5AT","7":"5AM"}},"Spalletta":{"lun":{"4":"3BU","5":"3AU","6":"5AU"},"mar":{"3":"1AU","4":"1AU","5":"2AU","6":"5AU"},"mer":{"3":"3BU","4":"3BU","5":"3AU","6":"3AU"},"gio":{"1":"2AU","2":"2AU","3":"5AU","4":"5AU"},"ven":{"4":"3AU","5":"1AU","6":"3BU"}},"Stuppia":{"lun":{"3":"3AU","4":"3AM","5":"3BU"},"mar":{"1":"2BM","2":"2AM","4":"3AM","5":"5AU"},"mer":{"1":"1AU","2":"2AU","4":"4AU","5":"3BU"},"gio":{"1":"3AU","2":"5AU","3":"2AM","4":"2BM"},"ven":{"1":"1AU","2":"2AU","3":"4AU"}},"Tabbi'":{"lun":{"3":"3AM","4":"3BM"},"mar":{"2":"3BM","3":"3AM"},"mer":{"1":"1AT","2":"3AM","3":"3BM"},"gio":{"1":"3BM","2":"3AM"},"ven":{"1":"1AT","2":"1AT"}},"Turco":{"lun":{"4":"1AC","5":"2AC","6":"3AU"},"mar":{"4":"3BM","5":"4AM","6":"3AC","7":"1AM"},"mer":{"1":"3AM","2":"4AC","5":"2BM","6":"4AU"},"gio":{"1":"5AC","3":"5AM","4":"2AU","5":"5AU"},"ven":{"4":"1AU","5":"3BU","6":"2AM"}},"Wachala":{"lun":{"3":"2BM","4":"2BM","5":"2AM","6":"2AM"},"mar":{"1":"3AL","2":"2AL","3":"3BM","4":"1AL"},"mer":{"1":"1AM","2":"3AL","3":"3AL","4":"2BM"},"gio":{"1":"2AL","2":"2AL","4":"1AL","5":"1AL","7":"2AM"},"ven":{"1":"3AL","3":"3BM","4":"3BM","5":"1AM"}},"x Alagona":{"lun":{"3":"4AC","4":"4AC","5":"4AC","6":"4AC"},"mar":{"1":"4AC","2":"4AC","3":"4AC"},"mer":{"3":"4AC","4":"4AC","5":"4AC","6":"4AC"},"gio":{"1":"4AC","2":"4AC","3":"4AC","4":"4AC","5":"4AC"},"ven":{"1":"4AC","2":"4AC"}},"x Bucceri":{"lun":{"2":"4AM","3":"2AL","4":"4AM"},"mar":{"2":"4AM","3":"4AM","4":"2AL"},"mer":{"1":"2AL","2":"2AL","3":"4AM","4":"2AL"},"gio":{"1":"2AL","2":"4AM","3":"4AM","4":"2AL"},"ven":{"1":"4AM","2":"2AL","3":"2AL","4":"4AM"}},"x Collura":{"lun":{"3":"1AM","4":"3BU","5":"1AM","6":"3BU"},"mar":{"1":"1AM","2":"3BU","3":"3BU"},"mer":{"1":"3BU","2":"3BU","3":"1AM","4":"1AM","5":"1AM"},"gio":{"2":"3BU","3":"3BU","4":"1AM"},"ven":{"1":"1AM","2":"1AM","3":"3BU"}},"x Faraci":{"lun":{"1":"1AM","2":"1AM","4":"1AG","5":"1AG"},"mar":{"1":"1AM","2":"1AM","3":"1AM","5":"1AG"},"mer":{"2":"1AM","4":"1AG","5":"1AG","6":"1AG"},"gio":{"2":"1AM","3":"1AM","4":"1AM"},"ven":{"1":"1AG","2":"1AG","3":"1AG"}},"x Gatto":{"lun":{"2":"3BU","3":"3BU","4":"2BM","5":"2BM"},"mar":{"3":"2BM","4":"3BU","5":"3BU","6":"2BM"},"mer":{"2":"2BM","3":"3BU","4":"2BM","5":"3BU"},"gio":{"1":"3BU","2":"2BM","3":"2BM"},"ven":{"2":"3BU","4":"3BU","5":"2BM"}},"x Longone":{"lun":{"1":"5AG","2":"4AG","3":"5AG","4":"4AG"},"mar":{"1":"4AG","2":"4AG","3":"4AG","4":"5AG","5":"5AG"},"mer":{"1":"5AG","2":"4AG","3":"4AG","4":"4AG"},"gio":{"1":"5AG","2":"5AG","3":"5AG"},"ven":{"1":"4AG","2":"5AG"}},"x Maddalena":{"lun":{"3":"4AM","4":"1AT","5":"4AM","6":"1AT"},"mar":{"2":"1AT","3":"1AT","4":"4AM","5":"1AT","6":"4AM"},"mer":{"3":"1AT","4":"4AM","5":"1AT"},"gio":{"1":"4AM","2":"1AT","3":"1AT","4":"4AM","5":"4AM"},"ven":{"3":"4AM"}},"x Mania":{"lun":{"1":"2AL","2":"2AL","3":"1AU","4":"1AU"},"mar":{"2":"2AL","3":"2AL","4":"1AU"},"mer":{"1":"1AU","2":"1AU","3":"2AL"},"gio":{"3":"2AL","4":"1AU","5":"1AU","6":"2AL"},"ven":{"2":"1AU","3":"1AU","4":"2AL","5":"2AL"}},"x Piazza":{"lun":{"4":"3AT","5":"3AT","6":"3AT"},"mar":{"1":"3AT","2":"3AT","3":"3AT","4":"3AT","5":"3AT"},"mer":{"2":"3AT","3":"3AT","4":"3AT","5":"3AT"},"gio":{"1":"3AT","2":"3AT","3":"3AT","4":"3AT"},"ven":{"1":"3AT","2":"3AT"}},"x Spataro":{"lun":{"2":"1AM","3":"1AM","4":"1AM","5":"1AM","6":"1AM"},"mar":{"2":"1AM","3":"1AM","4":"1AM"},"mer":{"1":"1AM","2":"1AM","3":"1AM"},"gio":{"1":"1AM","2":"1AM","3":"1AM"},"ven":{"2":"1AM","3":"1AM","4":"1AM","5":"1AM"}}}};
+var DAYS=["lun","mar","mer","gio","ven"];
+function allD(){var a=S.docenti.slice();if(S.orario&&S.orario.d)Object.keys(S.orario.d).forEach(function(n){if(a.indexOf(n)<0)a.push(n)});return a}
+function allC(){var a=S.classi.slice();if(S.orario&&S.orario.d)Object.keys(S.orario.d).forEach(function(n){Object.keys(S.orario.d[n]).forEach(function(dy){Object.keys(S.orario.d[n][dy]).forEach(function(o){var v=S.orario.d[n][dy][o];if(isCl(v)&&a.indexOf(v)<0)a.push(v)})})});return a.sort()}
+function dayKey(){var g=new Date(S.date+"T12:00:00").getDay();return g>=1&&g<=5?DAYS[g-1]:null}
+function isCl(v){return /^\d[A-Z0-9._-]{1,7}$/.test(v||"")}
+function oreSet(o){var r={};(o||"").split(/[ ,;]+/).forEach(function(p){var m=p.match(/^(\d)-(\d)$/);if(m){for(var i=+m[1];i<=+m[2];i++)r[i]=1}else if(/^\d$/.test(p))r[+p]=1});return r}
+function inOre(a,ora){return !a.o||!!oreSet(a.o)[ora]}
+function lessons(n){var dk=dayKey(),t=S.orario&&S.orario.d&&S.orario.d[n],r=[];if(!t||!dk||!t[dk])return r;Object.keys(t[dk]).forEach(function(k){if(isCl(t[dk][k]))r.push({ora:+k,cl:t[dk][k]})});return r.sort(function(a,b){return a.ora-b.ora||(a.cl<b.cl?-1:1)})}
+function sync(){S.assenti=S.abs.map(function(a){return a.n+(a.o?" "+a.o:"")})}
+function tidy(){S.righe=S.righe.filter(function(c){for(var o=1;o<=7;o++)if(S.celle[c+"|"+o])return true;return false}).sort()}
+function applyAbs(a){lessons(a.n).forEach(function(l){if(!inOre(a,l.ora))return;var k=l.cl+"|"+l.ora;if(!S.celle[k])S.celle[k]="x";if(S.righe.indexOf(l.cl)<0)S.righe.push(l.cl)});S.righe.sort()}
+function dropAbs(a){lessons(a.n).forEach(function(l){var k=l.cl+"|"+l.ora;if(S.celle[k]&&!/^(esce|entra)/i.test(S.celle[k]))delete S.celle[k]});tidy()}
+function findT(v){var d=S.orario.d,l=v.toLowerCase(),k=Object.keys(d),e=k.filter(function(x){return x.toLowerCase()===l});if(e.length)return e[0];var c=k.filter(function(x){return x.toLowerCase().indexOf(l)>-1});return c.length===1?c[0]:v}
+function freeFor(ora){var dk=dayKey(),O=S.orario.d,ab={},used={},D=[],F=[];S.abs.forEach(function(a){if(inOre(a,ora))ab[a.n]=1});Object.keys(S.celle).forEach(function(k){if(+k.split("|")[1]===ora)used[S.celle[k]]=1});Object.keys(O).forEach(function(n){if(ab[n]||used[n])return;var v=O[n][dk]&&O[n][dk][ora];if(isCl(v))return;(v==="D"||v==="Da"?D:F).push({n:n,v:v})});return{D:D,F:F}}
+function redo(){var y=window.scrollY;writeDay();render(true);window.scrollTo(0,y)}
+function importOr(o,m){save(function(){return S.db.doc("config/orario").set(o)});m.textContent="Orario caricato."}
+var LIBS={},CDN="https://cdnjs.cloudflare.com/ajax/libs/";
+function lib(u){return LIBS[u]||(LIBS[u]=new Promise(function(res,rej){var q=document.createElement("script");q.src=u;q.onload=res;q.onerror=function(){rej(new Error("lib"))};document.head.appendChild(q)}))}
+function nice2(n){n=String(n).replace(/\s+/g," ").trim();if(n!==n.toUpperCase())return n;return n.toLowerCase().replace(/(^|[ \-.'\u2019(])([a-z0-9])/g,function(m,a,b){return a+b.toUpperCase()})}
+function dayOf(v){var m=String(v).trim().toLowerCase().match(/^(lun|mar|mer|gio|ven)/);return m?m[1]:null}
+function addCell(res,n,d,h2,v,warns){v=String(v).trim().replace(/\s+/g,"").toUpperCase();if(!v||v==="-")return;if(v==="DA")v="Da";if(!(isCl(v)||v==="D"||v==="Da"||v==="B")){if(warns.length<6)warns.push(n+" ("+d+" "+h2+"\u00aa): "+v);return}res[n]=res[n]||{};res[n][d]=res[n][d]||{};res[n][d][h2]=v}
+async function parseXlsx(f){
+  await lib(CDN+"xlsx/0.18.5/xlsx.full.min.js");
+  var wb=/\.csv$/i.test(f.name)?XLSX.read(await f.text(),{type:"string"}):XLSX.read(await f.arrayBuffer(),{type:"array"}),res={},warns=[];
+  wb.SheetNames.forEach(function(sn){
+    var R=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:""}),i,c,r;
+    function S2(x){return x===undefined||x===null?"":String(x).trim()}
+    var hb=-1;for(i=0;i<Math.min(R.length,15);i++){var t=R[i].map(function(x){return S2(x).toLowerCase()});if(t.some(function(x){return /docent/.test(x)})&&t.some(function(x){return /giorn/.test(x)})&&t.some(function(x){return /^ora/.test(x)})&&t.some(function(x){return /class/.test(x)})){hb=i;break}}
+    if(hb>=0){var th=R[hb].map(function(x){return S2(x).toLowerCase()});function ix(re){for(var k=0;k<th.length;k++)if(re.test(th[k]))return k;return -1}var ci={d:ix(/docent/),g:ix(/giorn/),o:ix(/^ora/),c:ix(/class/)};for(r=hb+1;r<R.length;r++){var n=S2(R[r][ci.d]),dy=dayOf(R[r][ci.g]),hh=parseInt(R[r][ci.o]);if(n&&dy&&hh)addCell(res,nice2(n),dy,hh,R[r][ci.c],warns)}return}
+    var dr=-1;for(i=0;i<Math.min(R.length,15);i++){if(R[i].filter(function(x){return dayOf(x)}).length>=3){dr=i;break}}if(dr<0)return;
+    var cd=[],cur=null;for(c=0;c<R[dr].length;c++){var dd=dayOf(R[dr][c]);if(dd)cur=dd;cd[c]=cur}
+    var hr=-1;for(i=dr;i<Math.min(R.length,dr+6);i++){if(R[i].filter(function(x){return /^[1-9]$/.test(S2(x))}).length>=8){hr=i;break}}if(hr<0)return;
+    var ch=[],first=-1;for(c=0;c<R[hr].length;c++){var mm=S2(R[hr][c]);if(/^[1-9]$/.test(mm)&&cd[c]){ch[c]=+mm;if(first<0)first=c}}
+    var tc=0,best=-1;for(c=0;c<first;c++){var cnt=0;for(r=hr+1;r<R.length;r++)if(S2(R[r][c]))cnt++;if(cnt>best){best=cnt;tc=c}}
+    for(r=hr+1;r<R.length;r++){var nm=S2(R[r][tc]);if(!nm)continue;for(c=first;c<R[r].length;c++){if(ch[c]&&S2(R[r][c]))addCell(res,nice2(nm),cd[c],ch[c],R[r][c],warns)}}
+  });
+  return{d:res,warns:warns}
+}
+async function parsePdf(f){
+  await lib(CDN+"pdf.js/2.16.105/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+"pdf.js/2.16.105/pdf.worker.min.js";
+  var pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,res={},warns=[],found=false;
+  for(var p=1;p<=pdf.numPages;p++){
+    var tc=await(await pdf.getPage(p)).getTextContent();
+    var it=tc.items.filter(function(x){return x.str.trim()}).map(function(x){return{s:x.str.trim(),x:x.transform[4]+(x.width||0)/2,y:x.transform[5]}});
+    if(it.length<30)continue;
+    var by={};it.forEach(function(e){if(/^[1-9]$/.test(e.s)){var k=Math.round(e.y/3);(by[k]=by[k]||[]).push(e)}});
+    var hk=null;Object.keys(by).forEach(function(k){if(by[k].length>=8&&(!hk||by[k].length>by[hk].length))hk=k});if(!hk)continue;
+    var Hh=by[hk].sort(function(a,b){return a.x-b.x}),hy=Hh[0].y,cols=[],di=-1,prev=99,gaps=[];
+    Hh.forEach(function(e,ix){var v=+e.s;if(v<=prev)di++;prev=v;cols.push({x:e.x,d:DAYS[di],h:v});if(ix)gaps.push(e.x-Hh[ix-1].x)});
+    var w=Math.min.apply(null,gaps),x0=cols[0].x-w*0.6,x1=cols[cols.length-1].x+w*0.6;
+    var rows=it.filter(function(e){return e.y<hy-3}).sort(function(a,b){return b.y-a.y}),cl=[],last=null;
+    rows.forEach(function(e){if(last===null||last-e.y>3)cl.push([]);cl[cl.length-1].push(e);last=e.y});
+    cl.forEach(function(g){var nm=g.filter(function(e){return e.x<x0}).sort(function(a,b){return a.x-b.x}).map(function(e){return e.s}).join(" ");if(!nm)return;
+      g.forEach(function(e){if(e.x<x0||e.x>x1)return;var bc=null,bd=1e9;cols.forEach(function(c){var dd=Math.abs(c.x-e.x);if(dd<bd){bd=dd;bc=c}});if(bc&&bc.d&&bd<w*0.6){found=true;addCell(res,nice2(nm),bc.d,bc.h,e.s,warns)}})});
+  }
+  if(!found)throw new Error("nopdf");
+  return{d:res,warns:warns}
+}
+async function readOrario(f){var n=f.name.toLowerCase();if(/\.json$/.test(n)){var o=JSON.parse(await f.text());if(!o.d)throw new Error("fmt");return{d:o.d,warns:[]}}if(/\.pdf$/.test(n))return parsePdf(f);return parseXlsx(f)}
+function prevBox(m){var P=S.prev,ns=Object.keys(P.d),l=0,cl={};ns.forEach(function(n){Object.keys(P.d[n]).forEach(function(dy){Object.keys(P.d[n][dy]).forEach(function(o){var v=P.d[n][dy][o];if(isCl(v)){l++;cl[v]=1}})})});
+  var b=h("div",{style:"border:2px solid var(--brand);border-radius:14px;padding:14px;margin:12px 0"});
+  b.appendChild(h("b",{text:"Anteprima orario: "+P.name}));
+  b.appendChild(h("p",{style:"margin:8px 0",text:ns.length+" docenti \u00b7 "+l+" ore di lezione \u00b7 "+Object.keys(cl).length+" classi"}));
+  if(P.warns.length)b.appendChild(h("div",{class:"legend",style:"display:block;color:var(--warn);font-weight:700",text:"Celle non riconosciute (ignorate): "+P.warns.join("; ")}));
+  b.appendChild(h("div",{class:"legend",style:"display:block",text:"Primi docenti letti: "+ns.slice(0,4).join(", ")+"\u2026"}));
+  if(l>0)b.appendChild(h("button",{class:"pri",style:"margin-top:10px",text:"Conferma e salva",onclick:function(){importOr({upd:P.name+" (caricato il "+new Date().toLocaleDateString("it-IT")+")",d:P.d},m);S.prev=null;render(true)}}));
+  b.appendChild(h("button",{style:"margin:10px 0 0 8px",text:"Annulla",onclick:function(){S.prev=null;render(true)}}));
+  return b}
+function telNorm(t){var d=String(t||"").replace(/\D/g,"");if(!d)return"";if(d.indexOf("00")===0)d=d.slice(2);else if(d.length<=10&&d[0]==="3")d="39"+d;return d}
+function subsOfDay(){var m={};Object.keys(S.celle).forEach(function(k){var v=S.celle[k];if(kind(v)!=="sub")return;var q=k.split("|");(m[v]=m[v]||[]).push({cl:q[0],ora:+q[1]})});Object.keys(m).forEach(function(n){m[n].sort(function(a,b){return a.ora-b.ora})});return m}
+function waText(n,ls){var l=ls.map(function(x){return x.ora+"\u00aa ora in "+x.cl}).join(", ");return "Gentile prof. "+n+",\nla prego di coprire "+nice(S.date)+": "+l+".\n"+((S.opz&&S.opz.link)?"Dettagli: "+S.opz.link+"\n":"")+"Grazie."}
+var WA_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+var CP_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
+function waPanel(){
+  var box=h("div",{class:"panel"}),m=subsOfDay(),names=Object.keys(m).sort();
+  box.appendChild(h("h3",{text:"Avvisa i sostituti su WhatsApp"}));
+  if(!names.length){box.appendChild(h("div",{class:"empty",text:"Quando assegni dei sostituti, qui compaiono i messaggi pronti."}));return box}
+  names.forEach(function(n){
+    var tel=h("input",{type:"tel",placeholder:"Cellulare",value:(S.tel&&S.tel[n])||"",onchange:function(e){S.tel=S.tel||{};var v=e.target.value.trim();if(v)S.tel[n]=v;else delete S.tel[n];var t=Object.assign({},S.tel);save(function(){return S.db.doc("rubrica/numeri").set({tel:t})});render(true)}});
+    var txt=waText(n,m[n]),num=telNorm(S.tel&&S.tel[n]);
+    var a=h("a",{href:"https://wa.me/"+num+"?text="+encodeURIComponent(txt),target:"_blank",rel:"noopener",class:"wa",title:"Invia su WhatsApp","aria-label":"Invia su WhatsApp"});a.innerHTML=WA_SVG;
+    var ta=h("textarea",{rows:4,text:txt,style:"display:none;margin-top:8px"});
+    var cp=h("button",{class:"ib",title:"Copia messaggio","aria-label":"Copia messaggio",onclick:function(){ta.style.display="block";ta.select();try{document.execCommand("copy")}catch(e){}}});cp.innerHTML=CP_SVG;
+    box.appendChild(h("div",{style:"border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px"},[h("div",{class:"wag"},[h("div",{class:"inf"},[h("b",{text:n}),h("div",{style:"color:var(--mute);font-size:.88rem",text:m[n].map(function(x){return x.ora+"\u00aa "+x.cl}).join(" \u00b7 ")})]),tel,a,cp]),ta]));
+  });
+  box.appendChild(h("div",{class:"legend",text:"Il messaggio si apre in WhatsApp gi\u00e0 scritto: l\u2019invio lo fai tu. I numeri li vedi solo tu."}));
+  return box}
+function saveOpz(o){S.opz=o;var c=Object.assign({},o);save(function(){return S.db.doc("config/opzioni").set(c)})}
+function optionsPanel(){
+  var o=S.opz||{},cb=h("input",{type:"checkbox",style:"width:auto;margin-right:8px"}),li=h("input",{placeholder:"Link della pagina pubblica (da inserire nel messaggio)",value:o.link||""});
+  cb.checked=!!o.wa;
+  cb.addEventListener("change",function(){saveOpz({wa:cb.checked,link:li.value.trim()});render(true)});
+  li.addEventListener("change",function(){saveOpz({wa:cb.checked,link:li.value.trim()})});
+  return h("div",{class:"panel"},[h("details",{open:o.wa?"":null},[h("summary",{text:"Funzioni opzionali"}),h("label",{style:"display:flex;align-items:center;margin-top:12px;font-size:.95rem;color:var(--ink)"},[cb,"Avviso ai sostituti su WhatsApp (se spento, tutto resta come prima)"]),h("div",{style:"margin-top:8px"},[li])])])}
+function coverPanel(){
+  var box=h("div",{class:"panel"}),m=h("div",{class:"legend",style:"font-weight:700;display:block"});
+  box.appendChild(h("h3",{text:"Sostituzioni: inserisci il docente assente"}));if(S.prev)box.appendChild(prevBox(m));
+  function orarioTools(){return h("div",{style:"margin-top:12px"},[h("label",{class:"upbtn"},[h("b",{text:"\u2b06 Carica orario"}),h("small",{text:"PDF \u00b7 Excel \u00b7 CSV \u00b7 JSON"}),h("input",{type:"file",style:"display:none",accept:".pdf,.xlsx,.xls,.csv,.json",onchange:async function(e){var f=e.target.files[0];if(!f)return;m.textContent="Lettura di "+f.name+"\u2026";try{var r=await readOrario(f);if(!Object.keys(r.d).length)throw new Error("vuoto");S.prev={d:r.d,warns:r.warns,name:f.name};render(true)}catch(x){m.textContent=x.message==="nopdf"?"Questo PDF contiene solo un\u2019immagine, non testo: non riesco a leggerlo. Usa il file Excel dell\u2019orario oppure un PDF con testo selezionabile.":"Non riconosco la struttura del file. Serve una riga per docente con le colonne dei giorni e delle ore (come nell\u2019orario scolastico), oppure un elenco con colonne Docente, Giorno, Ora, Classe."}e.target.value=""}})]),h("div",{class:"legend",style:"display:block",text:"Dopo la lettura vedi un\u2019anteprima e confermi tu."}),m])}
+  if(!S.orario){box.appendChild(h("p",{style:"color:var(--mute)",text:"L\u2019orario scolastico non \u00e8 ancora stato caricato."}));box.appendChild(h("button",{class:"pri",text:"Importa orario definitivo (30 novembre 2026)",onclick:function(){importOr(ORARIO_BASE,m)}}));box.appendChild(orarioTools());return box}
+  var dk=dayKey();
+  box.appendChild(h("datalist",{id:"dl-o"},Object.keys(S.orario.d).map(function(n){return h("option",{value:n})})));
+  if(!dk){box.appendChild(h("div",{class:"empty",text:"Nel fine settimana non ci sono lezioni."}));return box}
+  var ni=h("input",{list:"dl-o",placeholder:"Docente assente (scrivi il cognome)"}),oi=h("input",{placeholder:"Solo certe ore? es. 4,5 (vuoto = tutto il giorno)"});
+  function add(){var v=ni.value.trim();if(!v)return;var n=findT(v);if(S.abs.some(function(a){return a.n===n}))return;var a={n:n,o:oi.value.trim()};S.abs.push(a);sync();applyAbs(a);redo()}
+  ni.addEventListener("keydown",function(e){if(e.key==="Enter")add()});
+  box.appendChild(h("div",{class:"g2",style:"margin-top:0"},[ni,oi]));box.appendChild(h("button",{class:"pri",style:"margin-top:10px",text:"+ Aggiungi assente",onclick:add}));
+  if(!S.abs.length)box.appendChild(h("p",{style:"color:var(--mute)",text:"Aggiungi un docente: vedrai le sue classi di oggi, da coprire."}));
+  S.abs.forEach(function(a,i){
+    var ls=lessons(a.n).filter(function(l){return inOre(a,l.ora)}),open=ls.filter(function(l){var v=S.celle[l.cl+"|"+l.ora];return !v||v==="x"}).length;
+    var card=h("div",{style:"border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px"});
+    card.appendChild(h("div",{style:"display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"},[h("b",{text:a.n+(a.o?" \u00b7 ore "+a.o:"")}),h("span",{class:"chip "+(open?"todo":"sub"),text:ls.length?(open?open+" da coprire":"tutto coperto"):"nessuna lezione oggi"}),h("button",{class:"x",text:"\u2715 Togli",onclick:function(){dropAbs(a);S.abs.splice(i,1);sync();redo()}})]));
+    ls.forEach(function(l,j){
+      var k=l.cl+"|"+l.ora,cur=S.celle[k]||"",f=freeFor(l.ora),id="dl-r"+i+"-"+j;
+      var cur2=cur==="x"?"":cur,nm=f.D.concat(f.F).map(function(t){return t.n}),custom=cur2&&nm.indexOf(cur2)<0;
+      var sel=h("select",{class:"cs"});
+      sel.appendChild(h("option",{value:"",text:"\u2014 da coprire \u2014"}));
+      if(f.D.length){var g1=h("optgroup",{label:"\u2605 A DISPOSIZIONE (D) in quest\u2019ora"});f.D.forEach(function(t){g1.appendChild(h("option",{value:t.n,class:"dis",text:"\u2605 "+t.n+(t.v==="Da"?" (D agrario)":" (D)")}))});sel.appendChild(g1)}
+      else sel.appendChild(h("option",{disabled:"",text:"(nessun docente con D in quest\u2019ora)"}));
+      var g2=h("optgroup",{label:"Altri docenti liberi in quest\u2019ora"});f.F.forEach(function(t){g2.appendChild(h("option",{value:t.n,text:t.n+(t.v==="B"?" (biblioteca)":"")}))});sel.appendChild(g2);
+      if(custom)sel.appendChild(h("option",{value:cur2,text:cur2}));
+      sel.appendChild(h("option",{value:"__altro",text:"\u270e Altro nome\u2026"}));
+      sel.value=cur2;
+      var oth=h("input",{placeholder:"Scrivi il nome",style:"margin-top:6px;display:none"});
+      function commit(v){S.celle[k]=v||"x";redo()}
+      sel.addEventListener("change",function(){if(sel.value==="__altro"){oth.style.display="block";oth.focus()}else commit(sel.value)});
+      oth.addEventListener("change",function(){commit(oth.value.trim())});
+      card.appendChild(h("div",{style:"display:grid;grid-template-columns:48px 70px 1fr;gap:8px;align-items:center;margin-top:8px"},[h("b",{text:l.ora+"\u00aa ora"}),h("span",{class:"cls",text:l.cl,style:"min-width:0;padding:6px 4px"}),h("div",{},[sel,oth])]));
+    });
+    box.appendChild(card);
+  });
+  box.appendChild(h("div",{class:"legend",text:"Nel menu trovi prima i docenti con la D in quell\u2019ora (\u2605, in verde), poi gli altri liberi. Con \u201cAltro nome\u201d puoi scrivere un nome a mano."}));
+  box.appendChild(h("div",{class:"legend",text:"Orario in uso: "+S.orario.upd+" \u00b7 "+Object.keys(S.orario.d).length+" docenti"}));
+  box.appendChild(orarioTools());
+  return box;
+}
 function adminView(){
   app.textContent="";
-  app.appendChild(h("div",{class:"panel",style:"font-size:.92rem;line-height:1.8"},[h("button",{style:"float:right",text:"Esci",onclick:function(){signOut(auth);S.admin=false;location.hash="";render(true)}}),h("b",{text:"Come si usa"}),h("br"),"① Compila gli elenchi di docenti e classi (una volta sola)",h("br"),"② Scegli il giorno e aggiungi le classi",h("br"),"③ Scrivi nelle celle e aggiungi i docenti assenti",h("br"),h("span",{style:"color:var(--mute)",text:"I docenti vedono ogni modifica subito."})]));
+  app.appendChild(h("div",{class:"panel",style:"font-size:.92rem;line-height:1.8"},[h("button",{style:"float:right",text:"Esci",onclick:function(){setAuth(false);S.admin=false;location.hash="";render(true)}}),h("b",{text:"Come si usa"}),h("br"),"① Carica l’orario (una volta sola, o quando cambia)",h("br"),"② Scegli il giorno e inserisci il docente assente",h("br"),"③ Scegli i sostituti dal menu: prima chi ha la D",h("br"),h("span",{style:"color:var(--mute)",text:"I docenti vedono ogni modifica subito."})]));
   app.appendChild(h("div",{class:"panel"},[dateBar(),h("div",{style:"margin-top:12px"},[h("label",{text:"Vai a una data"}),h("input",{type:"date",value:S.date,onchange:function(e){if(e.target.value){S.date=e.target.value;sub()}}})])]));
   // classi del giorno
-  var ci=h("input",{list:"dl-c",placeholder:"Aggiungi classe (es. 4A sia)"});
+  var ci=h("input",{list:"dl-c",placeholder:"Aggiungi classe (es. 3AU)"});
   function addC(){var v=ci.value.trim();if(v&&S.righe.indexOf(v)<0){S.righe.push(v);writeDay();render(true)}}
   ci.addEventListener("keydown",function(e){if(e.key==="Enter")addC()});
   var hr=h("tr",{},[h("th",{class:"c",text:"Classe"})]);for(var i=1;i<=7;i++)hr.appendChild(h("th",{text:i+"ª"}));hr.appendChild(h("th"));
@@ -162,7 +294,7 @@ function adminView(){
       tr.appendChild(h("td",{},[h("input",{list:"dl-d",value:S.celle[r+"|"+o]||"",placeholder:"—",onchange:function(e){var v=e.target.value.trim(),k=r+"|"+o;if(v)S.celle[k]=v;else delete S.celle[k];writeDay()}})]))})(o);
     tr.appendChild(h("td",{},[h("button",{class:"x",text:"✕",title:"Rimuovi classe",onclick:function(){S.righe.splice(ri,1);for(var o=1;o<=7;o++)delete S.celle[r+"|"+o];writeDay();render(true)}})]));
     tb.appendChild(tr)});
-  app.appendChild(h("div",{class:"panel"},[h("h3",{text:"Sostituzioni del giorno"}),h("div",{class:"row2"},[ci,h("button",{class:"pri",text:"+ Classe",onclick:addC})]),
+  app.appendChild(coverPanel());if(S.opz&&S.opz.wa)app.appendChild(waPanel());app.appendChild(h("div",{class:"panel"},[h("h3",{text:"Modifiche manuali (entrate, uscite, correzioni)"}),h("div",{class:"row2"},[ci,h("button",{class:"pri",text:"+ Classe",onclick:addC})]),
     S.righe.length?h("div",{class:"tw"},[h("table",{},[h("thead",{},[hr]),tb])]):h("div",{class:"empty",text:"Aggiungi le classi interessate, poi scrivi nelle celle il sostituto, “Esce ore 12,20”, “Entra ore 8,50” oppure “x”."}),
     h("div",{class:"legend",style:"display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.85rem"},[h("span",{},[h("span",{class:"chip sub",text:"Rossi"})," sostituto"]),h("span",{},[h("span",{class:"chip note",text:"Esce ore 12,20"})," o ",h("span",{class:"chip note",text:"Entra ore 8,50"})]),h("span",{},[h("span",{class:"chip todo",text:"x"})," da coprire"]),h("span",{text:"Cella vuota = nessuna variazione. Si salva da sola."})])]));
   // assenti
@@ -171,7 +303,7 @@ function adminView(){
   ai.addEventListener("keydown",function(e){if(e.key==="Enter")addA()});
   var ab=h("div",{class:"abs"});
   S.assenti.forEach(function(a,i){ab.appendChild(h("span",{class:"ab"},[a+" ",h("button",{class:"x",text:"✕",title:"Togli questo docente",style:"padding:2px 9px;margin-left:6px;border:0;background:rgba(190,18,60,.15);border-radius:99px;font-size:1rem;line-height:1.3;font-weight:800",onclick:function(){S.assenti.splice(i,1);writeDay();render(true)}})]))});
-  app.appendChild(h("div",{class:"panel"},[h("h3",{text:"Docenti assenti ("+S.assenti.length+")"}),h("div",{class:"row2"},[ai,h("button",{class:"pri",text:"+ Aggiungi",onclick:addA})]),ab]));
+  
   var msgEl=h("div",{class:"legend",style:"font-weight:700;display:block"});
   var CD="https://cdnjs.cloudflare.com/ajax/libs/";
   function loadJs(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.onload=res;s.onerror=function(){rej(new Error("load"))};document.head.appendChild(s)})}
@@ -187,51 +319,67 @@ function adminView(){
   // anagrafica
   var td=h("textarea",{rows:12,text:S.docenti.join("\n")}),tc=h("textarea",{rows:12,text:S.classi.join("\n")});
   function L(t){return t.value.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
-  app.appendChild(h("div",{class:"panel"},[h("details",{open:""},[h("summary",{text:"1) Elenchi: scrivi o incolla TUTTI i docenti e TUTTE le classi (una volta sola)"}),
+  app.appendChild(h("div",{class:"panel"},[h("details",{},[h("summary",{text:"Docenti e classi aggiuntivi (solo se non sono nell\u2019orario)"}),
     h("div",{class:"g2"},[h("div",{},[h("label",{text:"Docenti, uno per riga (es. Puglisi S.)"}),td,up(td,"docenti")]),h("div",{},[h("label",{text:"Classi, una per riga (es. 4A sia)"}),tc,up(tc,"classi")])]),
     h("button",{class:"pri",style:"margin-top:10px",text:"Salva elenchi",onclick:function(){S.docenti=L(td);S.classi=L(tc);writeCfg();fillDl()}}),msgEl])]));
-  app.insertBefore(app.lastChild,app.children[1]);
+  var nu=h("input",{type:"text",placeholder:"Nuovo username",value:S.cred?S.cred.user:""}),np=h("input",{type:"password",placeholder:"Nuova password (min. 6 caratteri)",autocomplete:"new-password"}),cm=h("div",{class:"legend",style:"font-weight:700;display:block"});
+  app.appendChild(h("div",{class:"panel"},[h("details",{},[h("summary",{text:"Cambia username e password"}),h("div",{class:"g2"},[nu,np]),h("button",{class:"pri",style:"margin-top:10px",text:"Salva nuovo accesso",onclick:async function(){var un=nu.value.trim().toLowerCase();if(!un||np.value.length<6){cm.textContent="Username obbligatorio e password di almeno 6 caratteri.";return}try{var salt=rnd(),c={user:un,salt:salt,hash:await hashPw(np.value,salt)};await S.db.doc("accesso/cred").set(c);S.cred=c;np.value="";cm.textContent="Accesso aggiornato."}catch(e){cm.textContent="Salvataggio non riuscito."}}}),cm])]));
 }
-function fillDl(){[["dl-d",S.docenti],["dl-c",S.classi]].forEach(function(p){var d=document.getElementById(p[0]);d.textContent="";p[1].forEach(function(v){d.appendChild(h("option",{value:v}))})})}
+function fillDl(){[["dl-d",allD()],["dl-c",allC()]].forEach(function(p){var d=document.getElementById(p[0]);d.textContent="";p[1].forEach(function(v){d.appendChild(h("option",{value:v}))})})}
+async function hashPw(pw,salt){var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);var b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:100000,hash:"SHA-256"},k,256);return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function setAuth(v){S.auth=v;try{if(v)sessionStorage.setItem("ar","1");else sessionStorage.removeItem("ar")}catch(e){}}
 function loginView(){
   app.textContent="";
   var box=h("div",{class:"panel lg",id:"lg"});
   function back(){return h("button",{style:"margin-top:14px",text:"← Torna alle sostituzioni",onclick:function(){S.admin=false;location.hash="";render(true)}})}
-  var u=h("input",{type:"email",autocomplete:"username",placeholder:"Email"}),p=h("input",{type:"password",autocomplete:"current-password",placeholder:"Password"});
+  box.appendChild(h("div",{class:"ic",text:"🔒"}));box.appendChild(h("h3",{text:"Area riservata"}));
+  if(!S.canEdit||S.cred===undefined){
+    box.appendChild(h("p",{style:"color:var(--mute)",text:!S.canEdit?"Accesso consentito solo agli amministratori. Apri il link con il tuo account amministratore.":"Non riesco a verificare l’accesso. Ricarica la pagina."}));box.appendChild(back());app.appendChild(box);return}
+  var first=!S.cred||!S.cred.hash;
+  var u=h("input",{type:"text",autocomplete:"username",placeholder:"Username"}),p=h("input",{type:"password",autocomplete:first?"new-password":"current-password",placeholder:"Password"}),p2=h("input",{type:"password",autocomplete:"new-password",placeholder:"Ripeti la password"});
   var err=h("div",{class:"lgerr"});
   async function go(){
-    err.textContent="";err.style.color="";var em=u.value.trim(),pw=p.value;
-    if(!em||!pw){err.textContent="Inserisci email e password.";return}
-    try{await signInWithEmailAndPassword(auth,em,pw)}catch(e){err.textContent=e.code==="auth/too-many-requests"?"Troppi tentativi. Riprova tra qualche minuto.":"Email o password non corretti."}
+    err.textContent="";var un=u.value.trim().toLowerCase(),pw=p.value;
+    if(!un||!pw){err.textContent="Inserisci username e password.";return}
+    try{
+      if(first){
+        if(pw.length<6){err.textContent="La password deve avere almeno 6 caratteri.";return}
+        if(pw!==p2.value){err.textContent="Le due password non coincidono.";return}
+        var salt=rnd(),c={user:un,salt:salt,hash:await hashPw(pw,salt)};await S.db.doc("accesso/cred").set(c);S.cred=c;setAuth(true);render(true)
+      }else{
+        var hh=await hashPw(pw,S.cred.salt);
+        if(un===S.cred.user&&hh===S.cred.hash){setAuth(true);render(true)}else{err.textContent="Username o password non corretti."}
+      }
+    }catch(e){err.textContent="Operazione non riuscita. Riprova."}
   }
-  async function forgot(){
-    var em=u.value.trim();if(!em){err.style.color="";err.textContent="Scrivi prima la tua email, poi premi “Password dimenticata”.";return}
-    try{await sendPasswordResetEmail(auth,em);err.style.color="var(--ok)";err.textContent="Ti ho inviato un’email per reimpostare la password."}catch(e){err.style.color="";err.textContent="Non riesco a inviare l’email. Controlla l’indirizzo."}
-  }
-  [u,p].forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
-  box.appendChild(h("div",{class:"ic",text:"🔒"}));box.appendChild(h("h3",{text:"Area riservata"}));
-  box.appendChild(h("p",{style:"color:var(--mute);margin:0 0 6px",text:"Inserisci le tue credenziali per gestire le sostituzioni."}));
-  box.appendChild(u);box.appendChild(p);box.appendChild(err);
-  box.appendChild(h("button",{class:"pri",text:"Accedi",onclick:go}));
-  box.appendChild(h("button",{style:"margin-top:10px;border:0;background:none;color:var(--brand)",text:"Password dimenticata?",onclick:forgot}));
-  box.appendChild(h("div",{},[back()]));
+  [u,p,p2].forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
+  box.appendChild(h("p",{style:"color:var(--mute);margin:0 0 6px",text:first?"Primo accesso: scegli username e password per proteggere quest’area.":"Inserisci le tue credenziali per gestire le sostituzioni."}));
+  box.appendChild(u);box.appendChild(p);if(first)box.appendChild(p2);box.appendChild(err);
+  box.appendChild(h("button",{class:"pri",text:first?"Crea accesso":"Accedi",onclick:go}));
+  if(!first){var rs=h("button",{style:"margin-top:10px;border:0;background:none;color:var(--brand)",text:"Password dimenticata? Reimposta accesso"}),armed=false;rs.addEventListener("click",async function(){if(!armed){armed=true;rs.textContent="Premi ancora per confermare: potrai scegliere nuovi username e password";return}try{await S.db.doc("accesso/cred").set({reset:true});S.cred=null;render(true)}catch(e){err.textContent="Reimpostazione non riuscita. Riprova."}});box.appendChild(rs)}box.appendChild(back());
   app.appendChild(box);
 }
 function render(force){
-  if(S.admin&&S.auth){var a=document.activeElement;if(!force&&a&&app.contains(a)&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))return;adminView()}
+  if(S.admin&&S.canEdit&&S.auth){var a=document.activeElement;if(!force&&a&&app.contains(a)&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))return;adminView();app.appendChild(optionsPanel())}
   else if(S.admin){if(force||!document.getElementById("lg"))loginView()}
   else{var a2=document.activeElement;if(!force&&a2&&a2.type==="search"&&app.contains(a2))draw();else publicView()}
-  app.style.maxWidth=(S.admin&&S.auth)?"1300px":"";var b=document.getElementById("mode");b.hidden=false;b.textContent=S.admin?"Vista pubblica":"🔒 Area riservata";
+  app.style.maxWidth=(S.admin&&S.canEdit&&S.auth)?"1300px":"";var b=document.getElementById("mode");b.hidden=false;b.textContent=S.admin?"Vista pubblica":"🔒 Area riservata";
 }
 document.getElementById("mode").addEventListener("click",function(){S.admin=!S.admin;location.hash=S.admin?"riservata":"";render(true)});
 window.addEventListener("hashchange",function(){S.admin=/^#(riservata|admin)$/.test(location.hash);render(true)});
 async function init(){
-  S.db={doc:function(path){var r=fdoc(fdb,path);return{
-    set:function(d){return setDoc(r,d)},
-    onSnapshot:function(cb,eb){return onSnapshot(r,function(s){cb({exists:s.exists(),data:function(){return s.data()},fromCache:s.metadata.fromCache})},eb)}}}};
+  var user=null,db=null;
+  try{user=await claude.use("user");db=await claude.use("db")}catch(e){}
+  if(!db){app.textContent="";app.appendChild(h("div",{class:"panel msg",text:"Accedi con il tuo account per vedere le sostituzioni."}));return}
+  S.db=db;
+  try{S.canEdit=!!(user&&await user.canEdit())}catch(e){}
   S.admin=/^#(riservata|admin)$/.test(location.hash);
-  onAuthStateChanged(auth,function(u){S.auth=!!u;S.canEdit=!!u;render(true)});
-  S.db.doc("config/anagrafica").onSnapshot(function(s){var d=s.exists?s.data():{};S.docenti=(d.docenti||[]).slice();S.classi=(d.classi||[]).slice();fillDl();render(false)});
+  try{S.auth=sessionStorage.getItem("ar")==="1"}catch(e){}
+  if(S.canEdit){try{var cs=await db.doc("accesso/cred").get();S.cred=cs.exists?cs.data():null}catch(e){}try{var rs=await db.doc("rubrica/numeri").get();S.tel=rs.exists?Object.assign({},rs.data().tel||{}):{}}catch(e){S.tel={}}}
+  db.doc("config/anagrafica").onSnapshot(function(s){var d=s.exists?s.data():{};S.docenti=(d.docenti||[]).slice();S.classi=(d.classi||[]).slice();fillDl();render(false)});
+  db.doc("config/orario").onSnapshot(function(s){S.orario=s.exists?s.data():null;fillDl();render(false)});
+  db.doc("config/opzioni").onSnapshot(function(s){S.opz=s.exists?Object.assign({},s.data()):{};render(false)});
   sub();
 }
 init();
