@@ -6,7 +6,6 @@
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&display=swap">
 <title>Sostituzioni docenti</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#eef2f9;--card:#fff;--ink:#14213d;--mute:#61719a;--line:#e0e7f3;--brand:#2563eb;--b1:#1e3a8a;--b2:#3b82f6;--ok:#047857;--okbg:#d1fae5;--warn:#92400e;--warnbg:#fef3c7;--bad:#be123c;--badbg:#ffe4e6;--hit:#fde047;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1120;--card:#152038;--ink:#e6ecfb;--mute:#93a3cc;--line:#25324f;--brand:#60a5fa;--b1:#172554;--b2:#1d4ed8;--ok:#6ee7b7;--okbg:#06382b;--warn:#fcd34d;--warnbg:#3a2a07;--bad:#fda4af;--badbg:#401022;--hit:#a16207}}
@@ -86,6 +85,7 @@ textarea,td input{font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-size:1
 <header><div class="wrap"><div class="top"><div><div class="school"><a href="https://www.iisscmcarafa.edu.it/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Istituto di Istruzione Secondaria Superiore (I.I.S.S.) “C.M. Carafa” di Mazzarino e Riesi</a></div><h1>Sostituzioni docenti</h1></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="live"><i class="dot off" id="dot"></i><span id="lt">Connessione…</span></span><button id="mode" hidden></button></div></div></div></header>
 <main id="app"><div class="panel msg">Caricamento…</div></main>
 <datalist id="dl-d"></datalist><datalist id="dl-c"></datalist>
+<<<<<<< HEAD
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -102,6 +102,9 @@ const fbApp=initializeApp(firebaseConfig);
 const auth=getAuth(fbApp);
 const fdb=getFirestore(fbApp);
 
+=======
+<script>
+>>>>>>> 4098e2ea366825e161b4c4e96e8bc75441472acd
 (function(){
 "use strict";
 var S={date:iso(new Date()),celle:{},righe:[],assenti:[],classi:[],docenti:[],canEdit:false,admin:false,q:"",db:null,unsub:null,queue:Promise.resolve()};
@@ -296,7 +299,11 @@ function coverPanel(){
 }
 function adminView(){
   app.textContent="";
+<<<<<<< HEAD
   app.appendChild(h("div",{class:"panel",style:"font-size:.92rem;line-height:1.8"},[h("button",{style:"float:right",text:"Esci",onclick:function(){signOut(auth);S.admin=false;location.hash="";render(true)}}),h("b",{text:"Come si usa"}),h("br"),"① Carica l’orario (una volta sola, o quando cambia)",h("br"),"② Scegli il giorno e inserisci il docente assente",h("br"),"③ Scegli i sostituti dal menu: prima chi ha la D",h("br"),h("span",{style:"color:var(--mute)",text:"I docenti vedono ogni modifica subito."})]));
+=======
+  app.appendChild(h("div",{class:"panel",style:"font-size:.92rem;line-height:1.8"},[h("button",{style:"float:right",text:"Esci",onclick:function(){setAuth(false);S.admin=false;location.hash="";render(true)}}),h("b",{text:"Come si usa"}),h("br"),"① Carica l’orario (una volta sola, o quando cambia)",h("br"),"② Scegli il giorno e inserisci il docente assente",h("br"),"③ Scegli i sostituti dal menu: prima chi ha la D",h("br"),h("span",{style:"color:var(--mute)",text:"I docenti vedono ogni modifica subito."})]));
+>>>>>>> 4098e2ea366825e161b4c4e96e8bc75441472acd
   app.appendChild(h("div",{class:"panel"},[dateBar(),h("div",{style:"margin-top:12px"},[h("label",{text:"Vai a una data"}),h("input",{type:"date",value:S.date,onchange:function(e){if(e.target.value){S.date=e.target.value;sub()}}})])]));
   // classi del giorno
   var ci=h("input",{list:"dl-c",placeholder:"Aggiungi classe (es. 3AU)"});
@@ -338,41 +345,63 @@ function adminView(){
   app.appendChild(h("div",{class:"panel"},[h("details",{},[h("summary",{text:"Docenti e classi aggiuntivi (solo se non sono nell\u2019orario)"}),
     h("div",{class:"g2"},[h("div",{},[h("label",{text:"Docenti, uno per riga (es. Puglisi S.)"}),td,up(td,"docenti")]),h("div",{},[h("label",{text:"Classi, una per riga (es. 4A sia)"}),tc,up(tc,"classi")])]),
     h("button",{class:"pri",style:"margin-top:10px",text:"Salva elenchi",onclick:function(){S.docenti=L(td);S.classi=L(tc);writeCfg();fillDl()}}),msgEl])]));
+<<<<<<< HEAD
 }
 function fillDl(){[["dl-d",allD()],["dl-c",allC()]].forEach(function(p){var d=document.getElementById(p[0]);d.textContent="";p[1].forEach(function(v){d.appendChild(h("option",{value:v}))})})}
+=======
+  var nu=h("input",{type:"text",placeholder:"Nuovo username",value:S.cred?S.cred.user:""}),np=h("input",{type:"password",placeholder:"Nuova password (min. 6 caratteri)",autocomplete:"new-password"}),cm=h("div",{class:"legend",style:"font-weight:700;display:block"});
+  app.appendChild(h("div",{class:"panel"},[h("details",{},[h("summary",{text:"Cambia username e password"}),h("div",{class:"g2"},[nu,np]),h("button",{class:"pri",style:"margin-top:10px",text:"Salva nuovo accesso",onclick:async function(){var un=nu.value.trim().toLowerCase();if(!un||np.value.length<6){cm.textContent="Username obbligatorio e password di almeno 6 caratteri.";return}try{var salt=rnd(),c={user:un,salt:salt,hash:await hashPw(np.value,salt)};await S.db.doc("accesso/cred").set(c);S.cred=c;np.value="";cm.textContent="Accesso aggiornato."}catch(e){cm.textContent="Salvataggio non riuscito."}}}),cm])]));
+}
+function fillDl(){[["dl-d",allD()],["dl-c",allC()]].forEach(function(p){var d=document.getElementById(p[0]);d.textContent="";p[1].forEach(function(v){d.appendChild(h("option",{value:v}))})})}
+async function hashPw(pw,salt){var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);var b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:100000,hash:"SHA-256"},k,256);return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function setAuth(v){S.auth=v;try{if(v)sessionStorage.setItem("ar","1");else sessionStorage.removeItem("ar")}catch(e){}}
+>>>>>>> 4098e2ea366825e161b4c4e96e8bc75441472acd
 function loginView(){
   app.textContent="";
   var box=h("div",{class:"panel lg",id:"lg"});
   function back(){return h("button",{style:"margin-top:14px",text:"← Torna alle sostituzioni",onclick:function(){S.admin=false;location.hash="";render(true)}})}
-  var u=h("input",{type:"email",autocomplete:"username",placeholder:"Email"}),p=h("input",{type:"password",autocomplete:"current-password",placeholder:"Password"});
+  box.appendChild(h("div",{class:"ic",text:"🔒"}));box.appendChild(h("h3",{text:"Area riservata"}));
+  if(!S.canEdit||S.cred===undefined){
+    box.appendChild(h("p",{style:"color:var(--mute)",text:!S.canEdit?"Accesso consentito solo agli amministratori. Apri il link con il tuo account amministratore.":"Non riesco a verificare l’accesso. Ricarica la pagina."}));box.appendChild(back());app.appendChild(box);return}
+  var first=!S.cred||!S.cred.hash;
+  var u=h("input",{type:"text",autocomplete:"username",placeholder:"Username"}),p=h("input",{type:"password",autocomplete:first?"new-password":"current-password",placeholder:"Password"}),p2=h("input",{type:"password",autocomplete:"new-password",placeholder:"Ripeti la password"});
   var err=h("div",{class:"lgerr"});
   async function go(){
-    err.textContent="";err.style.color="";var em=u.value.trim(),pw=p.value;
-    if(!em||!pw){err.textContent="Inserisci email e password.";return}
-    try{await signInWithEmailAndPassword(auth,em,pw)}catch(e){err.textContent=e.code==="auth/too-many-requests"?"Troppi tentativi. Riprova tra qualche minuto.":"Email o password non corretti."}
+    err.textContent="";var un=u.value.trim().toLowerCase(),pw=p.value;
+    if(!un||!pw){err.textContent="Inserisci username e password.";return}
+    try{
+      if(first){
+        if(pw.length<6){err.textContent="La password deve avere almeno 6 caratteri.";return}
+        if(pw!==p2.value){err.textContent="Le due password non coincidono.";return}
+        var salt=rnd(),c={user:un,salt:salt,hash:await hashPw(pw,salt)};await S.db.doc("accesso/cred").set(c);S.cred=c;setAuth(true);render(true)
+      }else{
+        var hh=await hashPw(pw,S.cred.salt);
+        if(un===S.cred.user&&hh===S.cred.hash){setAuth(true);render(true)}else{err.textContent="Username o password non corretti."}
+      }
+    }catch(e){err.textContent="Operazione non riuscita. Riprova."}
   }
-  async function forgot(){
-    var em=u.value.trim();if(!em){err.style.color="";err.textContent="Scrivi prima la tua email, poi premi “Password dimenticata”.";return}
-    try{await sendPasswordResetEmail(auth,em);err.style.color="var(--ok)";err.textContent="Ti ho inviato un’email per reimpostare la password."}catch(e){err.style.color="";err.textContent="Non riesco a inviare l’email. Controlla l’indirizzo."}
-  }
-  [u,p].forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
-  box.appendChild(h("div",{class:"ic",text:"🔒"}));box.appendChild(h("h3",{text:"Area riservata"}));
-  box.appendChild(h("p",{style:"color:var(--mute);margin:0 0 6px",text:"Inserisci le tue credenziali per gestire le sostituzioni."}));
-  box.appendChild(u);box.appendChild(p);box.appendChild(err);
-  box.appendChild(h("button",{class:"pri",text:"Accedi",onclick:go}));
-  box.appendChild(h("button",{style:"margin-top:10px;border:0;background:none;color:var(--brand)",text:"Password dimenticata?",onclick:forgot}));
-  box.appendChild(h("div",{},[back()]));
+  [u,p,p2].forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
+  box.appendChild(h("p",{style:"color:var(--mute);margin:0 0 6px",text:first?"Primo accesso: scegli username e password per proteggere quest’area.":"Inserisci le tue credenziali per gestire le sostituzioni."}));
+  box.appendChild(u);box.appendChild(p);if(first)box.appendChild(p2);box.appendChild(err);
+  box.appendChild(h("button",{class:"pri",text:first?"Crea accesso":"Accedi",onclick:go}));
+  if(!first){var rs=h("button",{style:"margin-top:10px;border:0;background:none;color:var(--brand)",text:"Password dimenticata? Reimposta accesso"}),armed=false;rs.addEventListener("click",async function(){if(!armed){armed=true;rs.textContent="Premi ancora per confermare: potrai scegliere nuovi username e password";return}try{await S.db.doc("accesso/cred").set({reset:true});S.cred=null;render(true)}catch(e){err.textContent="Reimpostazione non riuscita. Riprova."}});box.appendChild(rs)}box.appendChild(back());
   app.appendChild(box);
 }
 function render(force){
+<<<<<<< HEAD
   if(S.admin&&S.auth){var a=document.activeElement;if(!force&&a&&app.contains(a)&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))return;adminView();app.appendChild(optionsPanel())}
+=======
+  if(S.admin&&S.canEdit&&S.auth){var a=document.activeElement;if(!force&&a&&app.contains(a)&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))return;adminView();app.appendChild(optionsPanel())}
+>>>>>>> 4098e2ea366825e161b4c4e96e8bc75441472acd
   else if(S.admin){if(force||!document.getElementById("lg"))loginView()}
   else{var a2=document.activeElement;if(!force&&a2&&a2.type==="search"&&app.contains(a2))draw();else publicView()}
-  app.style.maxWidth=(S.admin&&S.auth)?"1300px":"";var b=document.getElementById("mode");b.hidden=false;b.textContent=S.admin?"Vista pubblica":"🔒 Area riservata";
+  app.style.maxWidth=(S.admin&&S.canEdit&&S.auth)?"1300px":"";var b=document.getElementById("mode");b.hidden=false;b.textContent=S.admin?"Vista pubblica":"🔒 Area riservata";
 }
 document.getElementById("mode").addEventListener("click",function(){S.admin=!S.admin;location.hash=S.admin?"riservata":"";render(true)});
 window.addEventListener("hashchange",function(){S.admin=/^#(riservata|admin)$/.test(location.hash);render(true)});
 async function init(){
+<<<<<<< HEAD
   S.db={doc:function(path){var r=fdoc(fdb,path);return{
     set:function(d){return setDoc(r,d)},
     get:function(){return getDoc(r).then(function(s){return{exists:s.exists(),data:function(){return s.data()}}})},
@@ -385,6 +414,19 @@ async function init(){
   S.db.doc("config/anagrafica").onSnapshot(function(s){var d=s.exists?s.data():{};S.docenti=(d.docenti||[]).slice();S.classi=(d.classi||[]).slice();fillDl();render(false)});
   S.db.doc("config/orario").onSnapshot(function(s){S.orario=s.exists?s.data():null;fillDl();render(false)});
   S.db.doc("config/opzioni").onSnapshot(function(s){S.opz=s.exists?Object.assign({},s.data()):{};render(false)});
+=======
+  var user=null,db=null;
+  try{user=await claude.use("user");db=await claude.use("db")}catch(e){}
+  if(!db){app.textContent="";app.appendChild(h("div",{class:"panel msg",text:"Accedi con il tuo account per vedere le sostituzioni."}));return}
+  S.db=db;
+  try{S.canEdit=!!(user&&await user.canEdit())}catch(e){}
+  S.admin=/^#(riservata|admin)$/.test(location.hash);
+  try{S.auth=sessionStorage.getItem("ar")==="1"}catch(e){}
+  if(S.canEdit){try{var cs=await db.doc("accesso/cred").get();S.cred=cs.exists?cs.data():null}catch(e){}try{var rs=await db.doc("rubrica/numeri").get();S.tel=rs.exists?Object.assign({},rs.data().tel||{}):{}}catch(e){S.tel={}}}
+  db.doc("config/anagrafica").onSnapshot(function(s){var d=s.exists?s.data():{};S.docenti=(d.docenti||[]).slice();S.classi=(d.classi||[]).slice();fillDl();render(false)});
+  db.doc("config/orario").onSnapshot(function(s){S.orario=s.exists?s.data():null;fillDl();render(false)});
+  db.doc("config/opzioni").onSnapshot(function(s){S.opz=s.exists?Object.assign({},s.data()):{};render(false)});
+>>>>>>> 4098e2ea366825e161b4c4e96e8bc75441472acd
   sub();
 }
 init();
