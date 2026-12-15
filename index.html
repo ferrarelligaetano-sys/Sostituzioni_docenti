@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&display=swap">
+<meta name="theme-color" content="#1e3a8a">
 <title>Sostituzioni docenti</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
 <style>
@@ -80,6 +81,25 @@ details summary{cursor:pointer;font-weight:700}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 textarea,td input{font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-size:1rem;font-weight:500;line-height:1.7;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%}
 @media(max-width:600px){.g2{grid-template-columns:1fr}h1{font-size:1.4rem}}
+.cards{display:none}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.cc h4{margin:0;padding:10px 14px;background:var(--b1);color:#fff;font-size:1rem;letter-spacing:.02em}
+.cr{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+.cc h4+.cr{border-top:0}
+.cr .o{min-width:34px;font-weight:800;color:var(--mute)}
+.cr .chip{font-size:1rem}
+@media(max-width:700px){
+.tw-tab{display:none}.cards{display:block}
+header{padding:20px 14px 64px}h1{font-size:1.35rem}.school{font-size:.7rem;line-height:1.3}
+main{padding:0 10px;margin-top:-46px}.panel{padding:14px;border-radius:16px}
+.datebar{display:grid;grid-template-columns:48px 1fr 48px;gap:8px}
+.datebar .d{grid-column:2;grid-row:1;min-width:0;font-size:1.05rem}
+.datebar button:nth-child(1){grid-column:1;grid-row:1;padding:12px 0}
+.datebar button:nth-child(4){grid-column:3;grid-row:1;padding:12px 0}
+.datebar button:nth-child(3){grid-column:1/-1;grid-row:2}
+input,select,textarea{font-size:16px}
+.search{padding:13px}
+}
 </style>
 </head>
 <body>
@@ -151,7 +171,11 @@ function draw(){
       tr.appendChild(td)}
     tb.appendChild(tr)});
   var hr=h("tr",{},[h("th",{class:"c",text:"Classe"})]);for(var i=1;i<=7;i++)hr.appendChild(h("th",{text:i+"ª"}));
-  out.appendChild(h("div",{class:"panel"},[h("h3",{text:"Sostituzioni"}),h("div",{class:"tw"},[h("table",{},[h("thead",{},[hr]),tb])]),
+  var cards=h("div",{class:"cards"});
+  S.righe.forEach(function(r){var hit=q&&r.toLowerCase().indexOf(q)>-1,c=h("div",{class:"cc"},[h("h4",{text:r})]),any=false;
+    for(var o=1;o<=7;o++){var v=S.celle[r+"|"+o];if(!v)continue;any=true;var ch=h("span",{class:"chip "+kind(v),text:label(v)});if(match(v)||hit)ch.className+=" hit";else if(q)ch.className+=" dim";c.appendChild(h("div",{class:"cr"},[h("span",{class:"o",text:o+"\u00aa"}),ch]))}
+    if(any)cards.appendChild(c)});
+  out.appendChild(h("div",{class:"panel"},[h("h3",{text:"Sostituzioni"}),h("div",{class:"tw tw-tab"},[h("table",{},[h("thead",{},[hr]),tb])]),cards,
     h("div",{class:"legend"},[h("span",{class:"chip sub",text:"Sostituto"}),h("span",{class:"chip note",text:"Entrata/uscita"}),h("span",{class:"chip todo",text:"Da coprire"})])]));
   var ab=h("div",{class:"abs"});
   S.assenti.forEach(function(a){ab.appendChild(h("span",{class:"ab"+(match(a)?" on":""),text:a}))});
